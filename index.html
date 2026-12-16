@@ -346,6 +346,68 @@
       align-items: end;
       margin-bottom: 16px;
     }
+    .links-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 6px;
+    }
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      transition: all .15s ease;
+    }
+    .link-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .link-btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .link-btn-primary:hover {
+      background: #143326;
+      color: #fff;
+    }
+    .card-quick-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .mini-link {
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid transparent;
+    }
+    .mini-link:hover {
+      border-color: var(--primary);
+    }
+    .attr-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .attr-link:hover { text-decoration: underline; }
     @media (max-width: 640px) {
       .vs-bar { grid-template-columns: 1fr; }
       h1 { font-size: 20px; }
@@ -519,13 +581,19 @@
         entradas4p: 35,
         kmTotales: 750,
         casasEjemplo: 'Casa Rural La Portaza (Vera de Moncayo, chimenea), Villa de Vera, El Corralico del Moncayo (Alcalá de Moncayo).',
+        links: {
+          booking: 'https://www.booking.com/searchresults.es.html?ss=Vera+de+Moncayo%2C+Espa%C3%B1a&checkin=2026-12-23&checkout=2026-12-30&group_adults=4',
+          rural: 'https://www.escapadarural.com/casas-rurales/vera-de-moncayo',
+          maps: 'https://www.google.com/maps/dir/Madrid/Trasmoz,+Zaragoza',
+          turismo: 'https://www.turismotarazonayelmoncayo.es'
+        },
         scores: { arte: 4, magia: 5, naturaleza: 5, cultura: 5, comodidad: 4 },
         atracciones: [
-          { nombre: 'Castillo de Trasmoz y Museo de la Brujería', precio: '2 € (jub. 1 €)', detalle: 'Torre del homenaje, vistas al Moncayo y leyendas de aquelarres.' },
-          { nombre: 'Monasterio de Veruela', precio: '1,80 € (jub. 0,60 €)', detalle: 'Abadía cisterciense del s. XII donde Bécquer escribió Desde mi celda.' },
-          { nombre: 'Senderismo Moncayo y Ruta de Bécquer', precio: 'Gratis', detalle: '12 rutas señalizadas (Caminos de Veruela, Ruta de Bécquer 7,3 km, Hayedo de Peña Roya).' },
-          { nombre: 'Tarazona (a 15 min)', precio: 'Catedral ~6 €', detalle: 'Catedral mudéjar-renacentista, judería y casas colgadas.' },
-          { nombre: 'Bodegas D.O. Campo de Borja', precio: '~15 € cata', detalle: 'Garnacha histórica a 20 min, planazo invernal.' }
+          { nombre: 'Castillo de Trasmoz y Museo de la Brujería', precio: '2 € (jub. 1 €)', detalle: 'Torre del homenaje, vistas al Moncayo y leyendas de aquelarres.', url: 'https://trasmoz.com' },
+          { nombre: 'Monasterio de Veruela', precio: '1,80 € (jub. 0,60 €)', detalle: 'Abadía cisterciense del s. XII donde Bécquer escribió Desde mi celda.', url: 'https://www.turismodearagon.com/ficha/monasterio-de-veruela/' },
+          { nombre: 'Senderismo Moncayo y Ruta de Bécquer', precio: 'Gratis', detalle: '12 rutas señalizadas (Caminos de Veruela, Ruta de Bécquer 7,3 km, Hayedo de Peña Roya).', url: 'https://www.turismotarazonayelmoncayo.es' },
+          { nombre: 'Tarazona (a 15 min)', precio: 'Catedral ~6 €', detalle: 'Catedral mudéjar-renacentista, judería y casas colgadas.', url: 'https://www.tarazonamonumental.es' },
+          { nombre: 'Bodegas D.O. Campo de Borja', precio: '~15 € cata', detalle: 'Garnacha histórica a 20 min, planazo invernal.', url: 'https://www.rutadelagarnacha.es' }
         ],
         pros: ['El presupuesto más económico en alojamiento y entradas', 'Combina magia, literatura y montaña real', 'Auténtico y tranquilo en Navidad'],
         contras: ['Frío intenso si sopla el cierzo', 'Unos 3h 15 min en coche desde Madrid', 'Si nieva mucho, las cotas altas del Moncayo se restringen']
@@ -546,13 +614,19 @@
         entradas4p: 150,
         kmTotales: 1250,
         casasEjemplo: 'Fincas y casas rurales con chimenea cerca de los Embalses del Guadalhorce y Ardales (Ruralidays, Cubo’s, Rural Sierra Sol).',
+        links: {
+          booking: 'https://www.booking.com/searchresults.es.html?ss=Ardales%2C+M%C3%A1laga&checkin=2026-12-23&checkout=2026-12-30&group_adults=4',
+          rural: 'https://www.ruralidays.com/casas-rurales/ardales/',
+          maps: 'https://www.google.com/maps/dir/Madrid/Ardales,+M%C3%A1laga',
+          turismo: 'https://www.ardales.es'
+        },
         scores: { arte: 5, magia: 4, naturaleza: 5, cultura: 5, comodidad: 3.5 },
         atracciones: [
-          { nombre: 'Cueva de Ardales (Doña Trinidad Grund)', precio: '15 € (reserva oblig.)', detalle: 'Arte rupestre paleolítico (>45.000 años), visita 3h. ⚠️ Terreno irregular, no apta >70 años o movilidad reducida.' },
-          { nombre: 'Caminito del Rey (Acceso Norte en Ardales)', precio: '10 € / 18 € guiada', detalle: 'Pasarelas colgantes sobre el Desfiladero de los Gaitanes. Reservar con antelación.' },
-          { nombre: 'Ruinas Rupestres de Bobastro', precio: '~3–4 €', detalle: 'Iglesia mozárabe excavada en la roca (s. IX-X) con vistas espectaculares.' },
-          { nombre: 'Carratraca (10 min) y Embalses', precio: 'Gratis / Balneario', detalle: 'Pueblo blanco termal y aguas turquesas rodeadas de pinares.' },
-          { nombre: 'Excursiones <1h: Ronda, Setenil y Antequera', precio: 'Dólmenes gratis UE', detalle: 'Setenil (45 min), Ronda (50 min), Dólmenes y El Torcal de Antequera (45–75 min).' }
+          { nombre: 'Cueva de Ardales (Doña Trinidad Grund)', precio: '15 € (reserva oblig.)', detalle: 'Arte rupestre paleolítico (>45.000 años), visita 3h. ⚠️ Terreno irregular, no apta >70 años o movilidad reducida.', url: 'https://www.giglon.com/buscar?q=Cueva+de+Ardales' },
+          { nombre: 'Caminito del Rey (Acceso Norte en Ardales)', precio: '10 € / 18 € guiada', detalle: 'Pasarelas colgantes sobre el Desfiladero de los Gaitanes. Reservar con antelación.', url: 'https://www.caminitodelrey.info' },
+          { nombre: 'Ruinas Rupestres de Bobastro', precio: '~3–4 €', detalle: 'Iglesia mozárabe excavada en la roca (s. IX-X) con vistas espectaculares.', url: 'https://www.ardales.es' },
+          { nombre: 'Carratraca (10 min) y Embalses', precio: 'Gratis / Balneario', detalle: 'Pueblo blanco termal y aguas turquesas rodeadas de pinares.', url: 'https://www.visitacostadelsol.com' },
+          { nombre: 'Excursiones <1h: Ronda, Setenil y Antequera', precio: 'Dólmenes gratis UE', detalle: 'Setenil (45 min), Ronda (50 min), Dólmenes y El Torcal de Antequera (45–75 min).', url: 'https://www.museosdeandalucia.es/web/conjuntoarqueologicodolmenesdeantequera' }
         ],
         pros: ['El mejor clima de España en diciembre', 'Enorme cantidad de atracciones extra de primer nivel (<1h)', 'Arte prehistórico único en Europa'],
         contras: ['Más de 5h en coche desde Madrid', 'Cueva y Caminito exigen cierta forma física y reserva previa', 'Mayor gasto en entradas y combustible']
@@ -573,13 +647,19 @@
         entradas4p: 45,
         kmTotales: 600,
         casasEjemplo: 'Casas de piedra y madera con chimenea en Ucero, San Leonardo de Yagüe, Casarejos o Espeja (ej. La Chimenea de Soria).',
+        links: {
+          booking: 'https://www.booking.com/searchresults.es.html?ss=El+Burgo+de+Osma%2C+Soria&checkin=2026-12-23&checkout=2026-12-30&group_adults=4',
+          rural: 'https://www.escapadarural.com/casas-rurales/canon-del-rio-lobos',
+          maps: 'https://www.google.com/maps/dir/Madrid/Ucero,+Soria',
+          turismo: 'https://www.sorianitelaimaginas.com'
+        },
         scores: { arte: 5, magia: 5, naturaleza: 5, cultura: 5, comodidad: 5 },
         atracciones: [
-          { nombre: 'Cañón del Río Lobos y Ermita Templaria', precio: 'Gratis (parking 4 €)', detalle: 'Ermita de San Bartolomé con simbología templaria. Sendero totalmente llano y accesible.' },
-          { nombre: 'Calatañazor y el Sabinar', precio: 'Gratis', detalle: 'Villa medieval detenida en el tiempo con calles empedradas y chimeneas cónicas.' },
-          { nombre: 'El Burgo de Osma', precio: 'Catedral ~6 €', detalle: 'Catedral gótica, plaza porticada y gastronomía castellana espectacular.' },
-          { nombre: 'Laguna Negra de Urbión (45 min)', precio: 'Parking ~4 €', detalle: 'Laguna glaciar envuelta en la leyenda de Machado.' },
-          { nombre: 'Soria: San Juan de Duero y San Saturio', precio: '~3 €', detalle: 'Claustro románico único y el Monte de las Ánimas de Bécquer.' }
+          { nombre: 'Cañón del Río Lobos y Ermita Templaria', precio: 'Gratis (parking 4 €)', detalle: 'Ermita de San Bartolomé con simbología templaria. Sendero totalmente llano y accesible.', url: 'https://patrimonionatural.org/espacios-naturales/parque-natural/parque-natural-canon-del-rio-lobos' },
+          { nombre: 'Calatañazor y el Sabinar', precio: 'Gratis', detalle: 'Villa medieval detenida en el tiempo con calles empedradas y chimeneas cónicas.', url: 'https://www.sorianitelaimaginas.com' },
+          { nombre: 'El Burgo de Osma', precio: 'Catedral ~6 €', detalle: 'Catedral gótica, plaza porticada y gastronomía castellana espectacular.', url: 'https://www.burgodeosma.com' },
+          { nombre: 'Laguna Negra de Urbión (45 min)', precio: 'Parking ~4 €', detalle: 'Laguna glaciar envuelta en la leyenda de Machado.', url: 'https://patrimonionatural.org' },
+          { nombre: 'Soria: San Juan de Duero y San Saturio', precio: '~3 €', detalle: 'Claustro románico único y el Monte de las Ánimas de Bécquer.', url: 'https://www.turismosoria.es' }
         ],
         pros: ['Equilibrio perfecto entre Arte, Magia, Naturaleza y Cultura', 'Rutas llanas comodísimas para suegros', 'Solo 2h 15 min desde Madrid y muy buena relación calidad-precio'],
         contras: ['Frío seco intenso a primera hora y de noche', 'Con nieve/hielo, el acceso a la Laguna Negra se limita al parking inferior']
@@ -600,13 +680,19 @@
         entradas4p: 60,
         kmTotales: 550,
         casasEjemplo: 'Cabañas de madera con chimenea en Villalba de la Sierra o casas rurales en Uña y Tragacete (ej. Entre Piñas).',
+        links: {
+          booking: 'https://www.booking.com/searchresults.es.html?ss=Serran%C3%ADa+de+Cuenca%2C+Espa%C3%B1a&checkin=2026-12-23&checkout=2026-12-30&group_adults=4',
+          rural: 'https://www.escapadarural.com/casas-rurales/serrania-de-cuenca',
+          maps: 'https://www.google.com/maps/dir/Madrid/Ciudad+Encantada,+Cuenca',
+          turismo: 'https://turismo.cuenca.es'
+        },
         scores: { arte: 5, magia: 4, naturaleza: 5, cultura: 4.5, comodidad: 4.5 },
         atracciones: [
-          { nombre: 'Museo de Arte Abstracto (Casas Colgadas)', precio: 'Gratis', detalle: 'Colección de la Fundación Juan March colgada sobre la hoz del Huécar.' },
-          { nombre: 'Ciudad Encantada', precio: '7 € (jub. 6 €)', detalle: 'Esculturas naturales kársticas de cuento. Paseo circular fácil de 3 km.' },
-          { nombre: 'Nacimiento del Río Cuervo y Ventano del Diablo', precio: 'Gratis', detalle: 'Cascadas tobáceas espectaculares y mirador sobre el río Júcar.' },
-          { nombre: 'Catedral de Cuenca y Puente de San Pablo', precio: 'Catedral ~6 €', detalle: 'Gótico castellano con vidrieras modernas y casco Patrimonio UNESCO.' },
-          { nombre: 'Callejones de las Majadas y Laguna de Uña', precio: 'Gratis', detalle: 'Alternativa gratuita y mágica a la Ciudad Encantada.' }
+          { nombre: 'Museo de Arte Abstracto (Casas Colgadas)', precio: 'Gratis', detalle: 'Colección de la Fundación Juan March colgada sobre la hoz del Huécar.', url: 'https://www.march.es/es/cuenca' },
+          { nombre: 'Ciudad Encantada', precio: '7 € (jub. 6 €)', detalle: 'Esculturas naturales kársticas de cuento. Paseo circular fácil de 3 km.', url: 'https://www.ciudadencantada.es' },
+          { nombre: 'Nacimiento del Río Cuervo y Ventano del Diablo', precio: 'Gratis', detalle: 'Cascadas tobáceas espectaculares y mirador sobre el río Júcar.', url: 'https://areasprotegidas.castillalamancha.es' },
+          { nombre: 'Catedral de Cuenca y Puente de San Pablo', precio: 'Catedral ~6 €', detalle: 'Gótico castellano con vidrieras modernas y casco Patrimonio UNESCO.', url: 'https://www.catedralcuenca.es' },
+          { nombre: 'Callejones de las Majadas y Laguna de Uña', precio: 'Gratis', detalle: 'Alternativa gratuita y mágica a la Ciudad Encantada.', url: 'https://turismo.cuenca.es' }
         ],
         pros: ['Muy cerca de Madrid (2h)', 'Combina gran museo de arte con naturaleza espectacular', 'Paseos accesibles sin grandes desniveles'],
         contras: ['Alojamientos con chimenea algo más caros en Navidad', 'Cuestas en el casco antiguo de Cuenca (hay bus urbano y ascensores)']
@@ -627,13 +713,19 @@
         entradas4p: 30,
         kmTotales: 680,
         casasEjemplo: 'Casonas rehabilitadas con chimenea en La Alberca, Mogarraz, San Martín del Castañar o Miranda del Castañar.',
+        links: {
+          booking: 'https://www.booking.com/searchresults.es.html?ss=La+Alberca%2C+Salamanca&checkin=2026-12-23&checkout=2026-12-30&group_adults=4',
+          rural: 'https://www.escapadarural.com/casas-rurales/la-alberca',
+          maps: 'https://www.google.com/maps/dir/Madrid/La+Alberca,+Salamanca',
+          turismo: 'https://www.salamancaemocion.es'
+        },
         scores: { arte: 4.5, magia: 5, naturaleza: 5, cultura: 5, comodidad: 4.5 },
         atracciones: [
-          { nombre: 'La Alberca y tradiciones mágicas', precio: 'Gratis', detalle: 'Primer pueblo Conjunto Histórico de España, iluminación navideña y rito de la Moza de las Ánimas.' },
-          { nombre: 'Valle de Las Batuecas (arte rupestre)', precio: 'Gratis', detalle: 'Sendero fácil hasta pinturas rupestres prehistóricas y monasterio carmelita.' },
-          { nombre: 'Mogarraz (El pueblo de los retratos)', precio: 'Gratis', detalle: 'Cientos de retratos pintados en las fachadas de piedra: museo vivo al aire libre.' },
-          { nombre: 'Peña de Francia (1.727 m)', precio: 'Gratis', detalle: 'Santuario en la cumbre con vistas panorámicas (revisar nieve en diciembre).' },
-          { nombre: 'San Martín y Miranda del Castañar', precio: 'Gratis', detalle: 'Pueblos medievales con castillo, castañares y excelente gastronomía ibérica.' }
+          { nombre: 'La Alberca y tradiciones mágicas', precio: 'Gratis', detalle: 'Primer pueblo Conjunto Histórico de España, iluminación navideña y rito de la Moza de las Ánimas.', url: 'https://www.laalberca.com' },
+          { nombre: 'Valle de Las Batuecas (arte rupestre)', precio: 'Gratis', detalle: 'Sendero fácil hasta pinturas rupestres prehistóricas y monasterio carmelita.', url: 'https://patrimonionatural.org' },
+          { nombre: 'Mogarraz (El pueblo de los retratos)', precio: 'Gratis', detalle: 'Cientos de retratos pintados en las fachadas de piedra: museo vivo al aire libre.', url: 'https://www.salamancaemocion.es' },
+          { nombre: 'Peña de Francia (1.727 m)', precio: 'Gratis', detalle: 'Santuario en la cumbre con vistas panorámicas (revisar nieve en diciembre).', url: 'https://www.santuariopenadefrancia.es' },
+          { nombre: 'San Martín y Miranda del Castañar', precio: 'Gratis', detalle: 'Pueblos medievales con castillo, castañares y excelente gastronomía ibérica.', url: 'https://www.salamancaemocion.es' }
         ],
         pros: ['El ambiente navideño más mágico de la comparativa', 'Arte rupestre + pueblos de cuento + gastronomía brutal', 'Visitas casi todas gratuitas'],
         contras: ['El destino más caro en casas rurales durante Navidad', 'Al límite de las 3h y con alta demanda navideña']
@@ -654,13 +746,19 @@
         entradas4p: 55,
         kmTotales: 450,
         casasEjemplo: 'Casitas de piedra y pizarra con chimenea en Sigüenza, Pelegrina, Valverde de los Arroyos o Campillo de Ranas.',
+        links: {
+          booking: 'https://www.booking.com/searchresults.es.html?ss=Sig%C3%BCenza%2C+Guadalajara&checkin=2026-12-23&checkout=2026-12-30&group_adults=4',
+          rural: 'https://www.escapadarural.com/casas-rurales/siguenza',
+          maps: 'https://www.google.com/maps/dir/Madrid/Sig%C3%BCenza,+Guadalajara',
+          turismo: 'https://www.turismosiguenza.es'
+        },
         scores: { arte: 5, magia: 4, naturaleza: 4.5, cultura: 5, comodidad: 5 },
         atracciones: [
-          { nombre: 'Catedral de Sigüenza y El Doncel', precio: '10 € (jub. 9 €)', detalle: 'Incluye Museo Diocesano y audioguía. Obra cumbre del arte gótico español.' },
-          { nombre: 'Castillo de Sigüenza y Casco Medieval', precio: 'Gratis', detalle: 'Parador en fortaleza medieval, plaza Mayor porticada y gran gastronomía.' },
-          { nombre: 'Pueblos Negros y Chorreras de Despeñalagua', precio: 'Gratis', detalle: 'Valverde de los Arroyos, Majaelrayo y cascada de 120 m en pizarra oscura.' },
-          { nombre: 'Barranco del Río Dulce (Pelegrina)', precio: 'Gratis', detalle: 'Paisaje de Félix Rodríguez de la Fuente, buitres y sendero muy cómodo.' },
-          { nombre: 'Atienza (a 25 min)', precio: 'Museos ~4 €', detalle: 'Villa medieval con castillo roquero y arte románico.' }
+          { nombre: 'Catedral de Sigüenza y El Doncel', precio: '10 € (jub. 9 €)', detalle: 'Incluye Museo Diocesano y audioguía. Obra cumbre del arte gótico español.', url: 'https://catedralsiguenza.es' },
+          { nombre: 'Castillo de Sigüenza y Casco Medieval', precio: 'Gratis', detalle: 'Parador en fortaleza medieval, plaza Mayor porticada y gran gastronomía.', url: 'https://www.turismosiguenza.es' },
+          { nombre: 'Pueblos Negros y Chorreras de Despeñalagua', precio: 'Gratis', detalle: 'Valverde de los Arroyos, Majaelrayo y cascada de 120 m en pizarra oscura.', url: 'https://www.turismocastillalamancha.es' },
+          { nombre: 'Barranco del Río Dulce (Pelegrina)', precio: 'Gratis', detalle: 'Paisaje de Félix Rodríguez de la Fuente, buitres y sendero muy cómodo.', url: 'https://areasprotegidas.castillalamancha.es' },
+          { nombre: 'Atienza (a 25 min)', precio: 'Museos ~4 €', detalle: 'Villa medieval con castillo roquero y arte románico.', url: 'https://www.turismocastillalamancha.es' }
         ],
         pros: ['El viaje más corto y cómodo para todos (1h 30)', 'Patrimonio medieval y gastronomía de primer nivel', 'Más restaurantes abiertos en Navidad en Sigüenza'],
         contras: ['Alojamientos navideños algo caros por cercanía a Madrid', 'Menos leyenda esotérica que Trasmoz o Soria']
@@ -732,6 +830,11 @@
               </div>
               <span class="link-cta">Ver ficha →</span>
             </div>
+            <div class="card-quick-links no-print" onclick="event.stopPropagation()">
+              <a class="mini-link" href="${d.links.booking}" target="_blank" rel="noopener">🏠 Casas (23-30 dic)</a>
+              <a class="mini-link" href="${d.links.rural}" target="_blank" rel="noopener">🔥 EscapadaRural</a>
+              <a class="mini-link" href="${d.links.maps}" target="_blank" rel="noopener">🗺️ Ruta Maps</a>
+            </div>
           </article>
         `;
       }).join('');
@@ -753,6 +856,13 @@
             </div>
           </div>
           <button class="btn no-print" onclick="closeDetail()">✕ Cerrar</button>
+        </div>
+
+        <div class="links-bar no-print">
+          <a class="link-btn link-btn-primary" href="${d.links.booking}" target="_blank" rel="noopener">🏠 Ver casas 23–30 dic (4 pers.) en Booking ↗</a>
+          <a class="link-btn" href="${d.links.rural}" target="_blank" rel="noopener">🔥 Casas rurales en la zona ↗</a>
+          <a class="link-btn" href="${d.links.maps}" target="_blank" rel="noopener">🗺️ Cómo llegar desde Madrid (Maps) ↗</a>
+          <a class="link-btn" href="${d.links.turismo}" target="_blank" rel="noopener">ℹ️ Web oficial de turismo ↗</a>
         </div>
 
         <div class="info-tiles">
@@ -781,6 +891,7 @@
                 <span class="price-tag">${a.precio}</span>
               </div>
               <div style="color:var(--muted);">${a.detalle}</div>
+              ${a.url ? `<a class="attr-link no-print" href="${a.url}" target="_blank" rel="noopener">🔗 Web oficial / Entradas ↗</a>` : ''}
             </div>
           `).join('')}
         </div>
