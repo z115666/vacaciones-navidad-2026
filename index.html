@@ -597,9 +597,18 @@
         atracciones: [
           { nombre: 'Castillo de Trasmoz y Museo de la Brujería', precio: '2 € (jub. 1 €)', detalle: 'Torre del homenaje, vistas al Moncayo y leyendas de aquelarres.', url: 'https://trasmoz.com' },
           { nombre: 'Monasterio de Veruela', precio: '1,80 € (jub. 0,60 €)', detalle: 'Abadía cisterciense del s. XII donde Bécquer escribió Desde mi celda.', url: 'https://www.turismodearagon.com/ficha/monasterio-de-veruela/' },
-          { nombre: 'Senderismo Moncayo y Ruta de Bécquer', precio: 'Gratis', detalle: '12 rutas señalizadas (Caminos de Veruela, Ruta de Bécquer 7,3 km, Hayedo de Peña Roya).', url: 'https://www.turismotarazonayelmoncayo.es' },
-          { nombre: 'Tarazona (a 15 min)', precio: 'Catedral ~6 €', detalle: 'Catedral mudéjar-renacentista, judería y casas colgadas.', url: 'https://www.tarazonamonumental.es' },
-          { nombre: 'Bodegas D.O. Campo de Borja', precio: '~15 € cata', detalle: 'Garnacha histórica a 20 min, planazo invernal.', url: 'https://www.rutadelagarnacha.es' }
+          { nombre: 'Castillo-Cueva de Los Fayos (Cueva del Caco)', precio: 'Gratis (a 12 min)', detalle: 'A 10–15 min de Lituénigo y Trasmoz. Gran cueva con restos de castillo rupestre del s. XII y leyenda del gigante Caco y Hércules.', url: 'https://www.turismotarazonayelmoncayo.es/Servicio/castillo-cueva-de-los-fayos-cueva-del-caco/' },
+          { nombre: 'Cueva del Castillo / Castillo de los Moros (Los Fayos)', precio: 'Gratis (a 12 min)', detalle: 'En los mismos farallones rocosos de Los Fayos, fortificación medieval en altura sobre el río Queiles.', url: 'https://www.turismotarazonayelmoncayo.es/Servicio/cueva-del-castillo-o-castillo-de-los-moros/' },
+          { nombre: 'Senderismo Moncayo y Ruta de Bécquer', precio: 'Gratis', detalle: '12 rutas señalizadas (Caminos de Veruela, Ruta de Bécquer 7,3 km, Hayedo de Peña Roya).', url: 'https://www.caminosdeveruela.es' },
+          { nombre: 'Tarazona (a 15 min) y Bodegas Borja', precio: 'Catedral ~6 €', detalle: 'Catedral mudéjar-renacentista, judería, casas colgadas y bodegas D.O. Campo de Borja.', url: 'https://www.tarazonamonumental.es' }
+        ],
+        rutasOffline: [
+          { nombre: 'Ruta de Bécquer (Veruela – Trasmoz – Litago)', detalle: '7,5 km · Fácil · Cruz Negra, La Oruña, Castillo de Trasmoz y Litago (marcas blancas/lilas).', url: 'https://es.wikiloc.com/rutas/senderismo?q=Ruta+de+Becquer+Veruela+Trasmoz+Litago', etiqueta: '⬇️ GPX en Wikiloc' },
+          { nombre: 'Caminos de Veruela (12 rutas oficiales PDF)', detalle: 'Web oficial de la Diputación de Zaragoza con folletos, mapas PDF y descripciones.', url: 'https://www.caminosdeveruela.es', etiqueta: '📄 Folletos PDF' },
+          { nombre: 'Ruta de las Brujas (PR-Z 2 Trasmoz – Moncayo)', detalle: 'Sendero de leyendas de brujería enlazando Trasmoz con el GR 90.1 y bosques del Moncayo.', url: 'https://es.wikiloc.com/rutas/senderismo?q=Trasmoz+PR-Z+2+brujas+Moncayo', etiqueta: '⬇️ GPX en Wikiloc' },
+          { nombre: 'Ruta de Los Fayos (Cueva del Caco y Castillo Moros)', detalle: 'Paseo circular por los farallones, pasarelas y embalse de El Val junto a las cuevas.', url: 'https://es.wikiloc.com/rutas/senderismo?q=Los+Fayos+Cueva+del+Caco+Castillo+Moros', etiqueta: '⬇️ GPX en Wikiloc' },
+          { nombre: 'Lituénigo: Embalses y Oficios Perdidos', detalle: 'Ruta preciosa y suave junto al pueblo de Lituénigo y el Parque Natural.', url: 'https://es.wikiloc.com/rutas/senderismo?q=Lituenigo+embalses+oficios+Moncayo', etiqueta: '⬇️ GPX en Wikiloc' },
+          { nombre: 'Tracks GPX oficiales y Mapas de Seguridad (Moncayo)', detalle: 'Descarga directa de tracks oficiales y fichas MIDE de invierno (útil si hay nieve).', url: 'https://www.montanasegura.com', etiqueta: '🗺️ Montaña Segura' }
         ],
         pros: ['El presupuesto más económico en alojamiento y entradas', 'Combina magia, literatura y montaña real', 'Auténtico y tranquilo en Navidad'],
         contras: ['Frío intenso si sopla el cierzo', 'Unos 3h 15 min en coche desde Madrid', 'Si nieva mucho, las cotas altas del Moncayo se restringen']
@@ -918,6 +927,22 @@
             </div>
           `).join('')}
         </div>
+
+        ${d.rutasOffline ? `
+          <h3 style="margin:14px 0 6px;font-size:15px;color:var(--primary);">🥾 Rutas Mágicas y de Bécquer (Para descargar offline por si hay poca cobertura)</h3>
+          <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">💡 <strong>Truco sin cobertura:</strong> descargad los archivos <code>.gpx</code> en casa y abridlos con <strong>Organic Maps</strong>, <strong>OruxMaps</strong> o <strong>Wikiloc</strong>, y guardad la comarca de Tarazona y el Moncayo en Google Maps sin conexión.</p>
+          <div class="attr-grid">
+            ${d.rutasOffline.map(r => `
+              <div class="attr-item" style="border-left:4px solid var(--accent);">
+                <div class="attr-top">
+                  <span>${r.nombre}</span>
+                </div>
+                <div style="color:var(--muted);">${r.detalle}</div>
+                <a class="attr-link no-print" href="${r.url}" target="_blank" rel="noopener">${r.etiqueta} ↗</a>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
 
         <div class="grid-2">
           <div class="tile">
