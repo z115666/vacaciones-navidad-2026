@@ -580,10 +580,16 @@
         preciosNoche: [95, 115, 140],
         entradas4p: 35,
         kmTotales: 750,
-        casasEjemplo: 'Casa Rural La Portaza (Vera de Moncayo, chimenea), Villa de Vera, El Corralico del Moncayo (Alcalá de Moncayo).',
+        casasEjemplo: 'Comprobado en EscapadaRural (23–30 dic, 4 pers.): El Corralico del Moncayo (525 €, con chimenea), Torre de Campos (700 €, con chimenea), Villa de Vera (630 €, sin chimenea).',
+        casasVerificadas: [
+          { nombre: 'El Corralico del Moncayo', pueblo: 'Alcalá de Moncayo (5 km Trasmoz)', chimenea: true, precio: 'Desde 525 € / 7 noches', nota: 'Jacuzzi, barbacoa, jardín, calefacción, hab. adaptada.', url: 'https://www.escapadarural.com/casa-rural/zaragoza/el-corralico-del-moncayo?dateIn=23-12-2026&dateOut=30-12-2026&capacity=4' },
+          { nombre: 'Casa Rural Torre de Campos', pueblo: 'Ainzón (13 km Vera / 16 km Trasmoz)', chimenea: true, precio: '700 € / 7 noches', nota: 'Casa entera, chimenea, jacuzzi, barbacoa y jardín.', url: 'https://www.escapadarural.com/casa-rural/zaragoza/casa-rural-torre-de-campos?dateIn=23-12-2026&dateOut=30-12-2026&capacity=4' },
+          { nombre: 'Villa de Vera', pueblo: 'Vera de Moncayo (2,9 km Trasmoz)', chimenea: false, precio: '630 € / 7 noches', nota: 'Sin chimenea, pero pegada a Veruela; hidromasaje y vistas.', url: 'https://www.escapadarural.com/casa-rural/zaragoza/villa-de-vera?dateIn=23-12-2026&dateOut=30-12-2026&capacity=4' },
+          { nombre: 'Casa Rural La Costanilla', pueblo: 'Lituénigo (6,3 km Vera)', chimenea: false, precio: '875 € / 7 noches', nota: 'Casa entera (6 pl.), sin chimenea, calendario verificado.', url: 'https://www.escapadarural.com/casa-rural/zaragoza/casa-rural-la-costanilla?dateIn=23-12-2026&dateOut=30-12-2026&capacity=4' }
+        ],
         links: {
           booking: 'https://www.booking.com/searchresults.es.html?ss=Vera+de+Moncayo%2C+Espa%C3%B1a&checkin=2026-12-23&checkout=2026-12-30&group_adults=4',
-          rural: 'https://www.escapadarural.com/casas-rurales/vera-de-moncayo',
+          rural: 'https://www.escapadarural.com/casas-rurales/vera-de-moncayo?dateIn=23-12-2026&dateOut=30-12-2026&capacity=4&f=26',
           maps: 'https://www.google.com/maps/dir/Madrid/Trasmoz,+Zaragoza',
           turismo: 'https://www.turismotarazonayelmoncayo.es'
         },
@@ -881,6 +887,23 @@
             <div style="color:var(--muted);">Gasolina aprox. ida/vuelta + rutas: ~${Math.round(d.kmTotales*0.12)} €</div>
           </div>
         </div>
+
+        ${d.casasVerificadas ? `
+          <h3 style="margin:14px 0 8px;font-size:15px;color:var(--primary);">✅ Casas rurales con hueco verificado (23–30 dic · 4 personas)</h3>
+          <div class="attr-grid">
+            ${d.casasVerificadas.map(c => `
+              <div class="attr-item" style="border-left:4px solid ${c.chimenea ? 'var(--primary)' : 'var(--border)'};">
+                <div class="attr-top">
+                  <span>${c.chimenea ? '🔥' : '🏠'} ${c.nombre}</span>
+                  <span class="price-tag">${c.precio}</span>
+                </div>
+                <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:3px;">${c.pueblo} · ${c.chimenea ? 'Con chimenea' : 'Sin chimenea'}</div>
+                <div style="color:var(--muted);">${c.nota}</div>
+                <a class="attr-link no-print" href="${c.url}" target="_blank" rel="noopener">🔗 Ver disponibilidad en EscapadaRural ↗</a>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
 
         <h3 style="margin:10px 0 8px;font-size:15px;">✨ Imprescindibles y precios orientativos</h3>
         <div class="attr-grid">
