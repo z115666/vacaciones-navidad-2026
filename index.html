@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vacaciones de Navidad (23–30 Dic) · Guía Interactiva Familiar</title>
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --card: #ffffff;
+      --card-soft: #faf8f5;
+      --border: #e5dfd5;
+      --text: #1f2421;
+      --muted: #5c635e;
+      --primary: #1b4332;
+      --primary-light: #e8f3ee;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --good: #15803d;
+      --warn: #b45309;
+      --radius: 16px;
+      --shadow: 0 2px 12px rgba(27, 67, 50, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 15px;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    header.card {
+      padding: 22px 24px 18px;
+      margin-bottom: 20px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .badge-warm {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.25;
+      color: var(--primary);
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 16px;
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .tab-btn {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .dest-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .dest-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .dest-card.selected {
+      border: 2px solid var(--primary);
+    }
+    .dest-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .dest-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .emoji { font-size: 28px; line-height: 1; }
+    .dest-name { margin: 0; font-size: 16px; font-weight: 700; }
+    .dest-prov { margin: 0; font-size: 12px; color: var(--muted); }
+    .dest-desc { margin: 8px 0 10px; font-size: 13px; color: var(--muted); }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .bar-label { width: 78px; color: var(--muted); }
+    .bar-track {
+      flex: 1;
+      height: 7px;
+      background: #ece7df;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 99px;
+      transition: width .3s ease;
+    }
+    .bar-val { width: 24px; text-align: right; font-weight: 700; }
+    .dest-foot {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .price-big { font-size: 16px; font-weight: 800; color: var(--primary); }
+    .link-cta { color: var(--accent); font-weight: 700; }
+    .detail-box {
+      margin-top: 20px;
+      padding: 22px;
+      border: 2px solid var(--primary);
+    }
+    .info-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .tile {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 13px;
+    }
+    .tile-title { font-weight: 700; margin-bottom: 4px; }
+    .attr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 12px 0 18px;
+    }
+    .attr-item {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+    }
+    .attr-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .price-tag {
+      font-size: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      height: fit-content;
+    }
+    .hidden { display: none !important; }
+    select, input[type="range"] {
+      width: 100%;
+      font-family: inherit;
+    }
+    select {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+    }
+    input[type="range"] { accent-color: var(--primary); }
+    .calc-panel { padding: 20px; margin-bottom: 16px; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .budget-row {
+      padding: 16px;
+      margin-bottom: 10px;
+    }
+    .budget-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .budget-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .podium {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .podium-item {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 700; }
+    .table-wrap { overflow-x: auto; padding: 18px; margin-top: 16px; }
+    .vs-bar {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) {
+      .vs-bar { grid-template-columns: 1fr; }
+      h1 { font-size: 20px; }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card">
+      <div class="header-top">
+        <div>
+          <div class="badges">
+            <span class="badge">🎄 23 – 30 de diciembre (7 noches)</span>
+            <span class="badge">👥 4 personas</span>
+            <span class="badge badge-warm">🔥 Casa rural con chimenea</span>
+          </div>
+          <h1>Vacaciones de Navidad en Familia · Comparativa</h1>
+          <p class="subtitle">Trasmoz (Moncayo), Ardales (Málaga) y 4 destinos mágicos de arte, naturaleza y cultura a ≤ 3 horas de Madrid.</p>
+        </div>
+        <button class="btn no-print" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+      </div>
+
+      <nav class="tabs no-print">
+        <button class="tab-btn active" data-tab="explorar">🗺️ Explorar Destinos (6)</button>
+        <button class="tab-btn" data-tab="versus">⚖️ Comparar Cara a Cara</button>
+        <button class="tab-btn" data-tab="presupuesto">💶 Calculadora Presupuesto</button>
+        <button class="tab-btn" data-tab="votacion">⭐ Votación Familiar</button>
+        <button class="tab-btn" data-tab="consejos">📋 Avisos Navidad</button>
+      </nav>
+    </header>
+
+    <!-- EXPLORAR -->
+    <section id="tab-explorar">
+      <div class="filters no-print">
+        <div class="filter-group">
+          <button class="pill active" data-filter="all">Todos (6)</button>
+          <button class="pill" data-filter="propuestos">🎯 Vuestras 2 ideas (Trasmoz / Ardales)</button>
+          <button class="pill" data-filter="madrid3h">🚗 ≤ 3h de Madrid (4)</button>
+          <button class="pill" data-filter="magia">✨ Top Magia y Leyendas</button>
+          <button class="pill" data-filter="comodo">🛋️ Más cómodos para todos</button>
+        </div>
+        <span style="font-size:12px;color:var(--muted);">Pulsa en cualquier tarjeta para ver el detalle completo</span>
+      </div>
+      <div id="cards-grid" class="grid-3"></div>
+      <div id="detail-panel" class="card detail-box hidden"></div>
+    </section>
+
+    <!-- VERSUS -->
+    <section id="tab-versus" class="hidden">
+      <div class="card vs-bar">
+        <div>
+          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Destino A</label>
+          <select id="vs-a"></select>
+        </div>
+        <div style="text-align:center;font-weight:800;color:var(--muted);padding-bottom:8px;">VS</div>
+        <div>
+          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Destino B</label>
+          <select id="vs-b"></select>
+        </div>
+      </div>
+      <div id="versus-content" class="grid-2"></div>
+    </section>
+
+    <!-- PRESUPUESTO -->
+    <section id="tab-presupuesto" class="hidden">
+      <div class="card calc-panel">
+        <h2 style="margin:0;font-size:17px;">Calculadora Orientativa del Viaje (4 Personas)</h2>
+        <div class="calc-grid">
+          <label style="font-size:13px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+              <span style="color:var(--muted);">Noches</span>
+              <strong id="lbl-nights">7 noches</strong>
+            </div>
+            <input id="calc-nights" type="range" min="4" max="8" value="7" />
+          </label>
+          <label style="font-size:13px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+              <span style="color:var(--muted);">Nivel casa rural</span>
+              <strong id="lbl-tier">Estándar con chimenea</strong>
+            </div>
+            <input id="calc-tier" type="range" min="0" max="2" value="1" />
+          </label>
+          <label style="font-size:13px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+              <span style="color:var(--muted);">Comida / día (4 pers.)</span>
+              <strong id="lbl-food">110 € / día</strong>
+            </div>
+            <input id="calc-food" type="range" min="60" max="200" step="10" value="110" />
+          </label>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin:12px 0 0;">
+          Estima alojamiento en tarifa navideña, gasolina ida/vuelta desde Madrid + rutas locales (~0,12 €/km), entradas principales (4 personas) y comidas/cenas.
+        </p>
+      </div>
+      <div id="budget-results"></div>
+    </section>
+
+    <!-- VOTACION -->
+    <section id="tab-votacion" class="hidden">
+      <div class="card" style="padding:20px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <h2 style="margin:0;font-size:17px;">Votación Familiar · ¿Dónde vamos en Navidad?</h2>
+            <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">Cada uno puntúa de 1 a 5 estrellas sus destinos preferidos. Se guarda automáticamente.</p>
+          </div>
+          <button class="btn" onclick="resetVotes()">↺ Reiniciar votos</button>
+        </div>
+        <div id="podium" class="podium"></div>
+      </div>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Destino</th>
+              <th style="text-align:center;">Tú</th>
+              <th style="text-align:center;">Pareja</th>
+              <th style="text-align:center;">Suegro</th>
+              <th style="text-align:center;">Suegra</th>
+              <th style="text-align:right;">Total</th>
+            </tr>
+          </thead>
+          <tbody id="vote-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CONSEJOS -->
+    <section id="tab-consejos" class="hidden">
+      <div class="grid-2">
+        <div class="card" style="padding:20px;">
+          <h3 style="margin:0 0 10px;font-size:16px;color:var(--primary);">📅 Claves para viajar del 23 al 30 de diciembre</h3>
+          <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--muted);">
+            <li style="margin-bottom:8px;"><strong style="color:var(--text);">24 tarde y 25 de diciembre:</strong> casi todos los monumentos, cuevas y museos cierran. Aprovechadlos para pasear por la naturaleza, ver pueblos iluminados y disfrutar la chimenea.</li>
+            <li style="margin-bottom:8px;"><strong style="color:var(--text);">Nochebuena y Navidad:</strong> en pueblos pequeños muchos restaurantes cierran. Una casa rural con cocina equipada + encargar asado o producto local es el mejor plan.</li>
+            <li><strong style="color:var(--text);">Leña y calefacción:</strong> preguntad al propietario si la primera carga de leña está incluida y confirmad que hay buena calefacción además de la chimenea.</li>
+          </ul>
+        </div>
+        <div class="card" style="padding:20px;">
+          <h3 style="margin:0 0 10px;font-size:16px;color:var(--accent);">🎟️ Reservas que NO pueden esperar</h3>
+          <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--muted);">
+            <li style="margin-bottom:8px;"><strong style="color:var(--text);">Cueva de Ardales:</strong> grupos muy reducidos (máx. 15 personas). Venta en plataforma oficial (Giglon / Ayto. Ardales). ⚠️ No recomendada para mayores de 70 años o movilidad reducida.</li>
+            <li style="margin-bottom:8px;"><strong style="color:var(--text);">Caminito del Rey:</strong> entradas oficiales (10 €) vuelan semanas antes; si no quedan, mirad visita guiada (18 €).</li>
+            <li style="margin-bottom:8px;"><strong style="color:var(--text);">Monasterio de Veruela:</strong> entrada muy barata (1,80 €), pero llamad antes para confirmar turno guiado en festivos.</li>
+            <li><strong style="color:var(--text);">Casas rurales de 4 plazas con chimenea:</strong> las más demandadas en Navidad; reservar pronto ahorra dinero y asegura disponibilidad.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DESTINOS = [
+      {
+        id: 'trasmoz',
+        nombre: 'Trasmoz y el Moncayo',
+        provincia: 'Zaragoza (Aragón)',
+        etiqueta: 'Vuestra Opción 1',
+        categoria: ['propuestos', 'magia'],
+        emoji: '🧙‍♀️',
+        distanciaKm: 295,
+        tiempoCoche: '3h 15 min',
+        notaDistancia: 'Apenas 15 min por encima de las 3h por autovía A-2 + N-122.',
+        climaDic: 'Frío de montaña (1°C – 9°C). Posible nieve en cotas altas del Moncayo. Chimenea 100% aprovechada.',
+        resumen: 'El único pueblo excomulgado de España, leyendas de brujas y Bécquer, el Monasterio de Veruela y senderismo por el Moncayo.',
+        preciosNoche: [95, 115, 140],
+        entradas4p: 35,
+        kmTotales: 750,
+        casasEjemplo: 'Casa Rural La Portaza (Vera de Moncayo, chimenea), Villa de Vera, El Corralico del Moncayo (Alcalá de Moncayo).',
+        scores: { arte: 4, magia: 5, naturaleza: 5, cultura: 5, comodidad: 4 },
+        atracciones: [
+          { nombre: 'Castillo de Trasmoz y Museo de la Brujería', precio: '2 € (jub. 1 €)', detalle: 'Torre del homenaje, vistas al Moncayo y leyendas de aquelarres.' },
+          { nombre: 'Monasterio de Veruela', precio: '1,80 € (jub. 0,60 €)', detalle: 'Abadía cisterciense del s. XII donde Bécquer escribió Desde mi celda.' },
+          { nombre: 'Senderismo Moncayo y Ruta de Bécquer', precio: 'Gratis', detalle: '12 rutas señalizadas (Caminos de Veruela, Ruta de Bécquer 7,3 km, Hayedo de Peña Roya).' },
+          { nombre: 'Tarazona (a 15 min)', precio: 'Catedral ~6 €', detalle: 'Catedral mudéjar-renacentista, judería y casas colgadas.' },
+          { nombre: 'Bodegas D.O. Campo de Borja', precio: '~15 € cata', detalle: 'Garnacha histórica a 20 min, planazo invernal.' }
+        ],
+        pros: ['El presupuesto más económico en alojamiento y entradas', 'Combina magia, literatura y montaña real', 'Auténtico y tranquilo en Navidad'],
+        contras: ['Frío intenso si sopla el cierzo', 'Unos 3h 15 min en coche desde Madrid', 'Si nieva mucho, las cotas altas del Moncayo se restringen']
+      },
+      {
+        id: 'ardales',
+        nombre: 'Ardales y Valle del Guadalteba',
+        provincia: 'Málaga (Andalucía)',
+        etiqueta: 'Vuestra Opción 2',
+        categoria: ['propuestos'],
+        emoji: '🪨',
+        distanciaKm: 525,
+        tiempoCoche: '5h 10 min coche / 2h 40 AVE*',
+        notaDistancia: 'En coche supera las 5h. Alternativa cómoda: AVE a Antequera-Santa Ana (2h 40) + coche alquiler (40 min).',
+        climaDic: 'Suave mediterráneo de interior (7°C – 16°C). Días soleados para caminar y noches frescas de chimenea.',
+        resumen: 'Cueva prehistórica con arte neandertal, el espectacular Caminito del Rey y excursiones top a Ronda, Setenil y Antequera.',
+        preciosNoche: [95, 120, 150],
+        entradas4p: 150,
+        kmTotales: 1250,
+        casasEjemplo: 'Fincas y casas rurales con chimenea cerca de los Embalses del Guadalhorce y Ardales (Ruralidays, Cubo’s, Rural Sierra Sol).',
+        scores: { arte: 5, magia: 4, naturaleza: 5, cultura: 5, comodidad: 3.5 },
+        atracciones: [
+          { nombre: 'Cueva de Ardales (Doña Trinidad Grund)', precio: '15 € (reserva oblig.)', detalle: 'Arte rupestre paleolítico (>45.000 años), visita 3h. ⚠️ Terreno irregular, no apta >70 años o movilidad reducida.' },
+          { nombre: 'Caminito del Rey (Acceso Norte en Ardales)', precio: '10 € / 18 € guiada', detalle: 'Pasarelas colgantes sobre el Desfiladero de los Gaitanes. Reservar con antelación.' },
+          { nombre: 'Ruinas Rupestres de Bobastro', precio: '~3–4 €', detalle: 'Iglesia mozárabe excavada en la roca (s. IX-X) con vistas espectaculares.' },
+          { nombre: 'Carratraca (10 min) y Embalses', precio: 'Gratis / Balneario', detalle: 'Pueblo blanco termal y aguas turquesas rodeadas de pinares.' },
+          { nombre: 'Excursiones <1h: Ronda, Setenil y Antequera', precio: 'Dólmenes gratis UE', detalle: 'Setenil (45 min), Ronda (50 min), Dólmenes y El Torcal de Antequera (45–75 min).' }
+        ],
+        pros: ['El mejor clima de España en diciembre', 'Enorme cantidad de atracciones extra de primer nivel (<1h)', 'Arte prehistórico único en Europa'],
+        contras: ['Más de 5h en coche desde Madrid', 'Cueva y Caminito exigen cierta forma física y reserva previa', 'Mayor gasto en entradas y combustible']
+      },
+      {
+        id: 'soria',
+        nombre: 'Cañón del Río Lobos y Burgo de Osma',
+        provincia: 'Soria (Castilla y León)',
+        etiqueta: '≤ 3h Madrid · Top Equilibrio',
+        categoria: ['madrid3h', 'magia', 'comodo'],
+        emoji: '🦅',
+        distanciaKm: 205,
+        tiempoCoche: '2h 15 min',
+        notaDistancia: 'Viaje rápido y cómodo por A-1 hasta Aranda/San Esteban y N-122.',
+        climaDic: 'Frío seco y cielos despejados (-1°C – 8°C). Noches de chimenea y estrellas increíbles.',
+        resumen: 'Magia templaria en el Cañón del Río Lobos, pueblos medievales intactos como Calatañazor y rutas llanas ideales para todos.',
+        preciosNoche: [105, 130, 165],
+        entradas4p: 45,
+        kmTotales: 600,
+        casasEjemplo: 'Casas de piedra y madera con chimenea en Ucero, San Leonardo de Yagüe, Casarejos o Espeja (ej. La Chimenea de Soria).',
+        scores: { arte: 5, magia: 5, naturaleza: 5, cultura: 5, comodidad: 5 },
+        atracciones: [
+          { nombre: 'Cañón del Río Lobos y Ermita Templaria', precio: 'Gratis (parking 4 €)', detalle: 'Ermita de San Bartolomé con simbología templaria. Sendero totalmente llano y accesible.' },
+          { nombre: 'Calatañazor y el Sabinar', precio: 'Gratis', detalle: 'Villa medieval detenida en el tiempo con calles empedradas y chimeneas cónicas.' },
+          { nombre: 'El Burgo de Osma', precio: 'Catedral ~6 €', detalle: 'Catedral gótica, plaza porticada y gastronomía castellana espectacular.' },
+          { nombre: 'Laguna Negra de Urbión (45 min)', precio: 'Parking ~4 €', detalle: 'Laguna glaciar envuelta en la leyenda de Machado.' },
+          { nombre: 'Soria: San Juan de Duero y San Saturio', precio: '~3 €', detalle: 'Claustro románico único y el Monte de las Ánimas de Bécquer.' }
+        ],
+        pros: ['Equilibrio perfecto entre Arte, Magia, Naturaleza y Cultura', 'Rutas llanas comodísimas para suegros', 'Solo 2h 15 min desde Madrid y muy buena relación calidad-precio'],
+        contras: ['Frío seco intenso a primera hora y de noche', 'Con nieve/hielo, el acceso a la Laguna Negra se limita al parking inferior']
+      },
+      {
+        id: 'cuenca',
+        nombre: 'Serranía de Cuenca y Cuenca Capital',
+        provincia: 'Cuenca (Castilla-La Mancha)',
+        etiqueta: '≤ 3h Madrid · Arte y Roca',
+        categoria: ['madrid3h', 'comodo'],
+        emoji: '🏛️',
+        distanciaKm: 170,
+        tiempoCoche: '2h 00 min',
+        notaDistancia: '2h exactas por A-3 y A-40 hasta Cuenca (2h 20 a Uña/Tragacete).',
+        climaDic: 'Frío serrano (0°C – 9°C). Cascadas del Río Cuervo a veces semicongeladas: postal navideña.',
+        resumen: 'Arte de vanguardia en las Casas Colgadas, bosques de piedra mágicos en la Ciudad Encantada y cascadas invernales.',
+        preciosNoche: [120, 145, 180],
+        entradas4p: 60,
+        kmTotales: 550,
+        casasEjemplo: 'Cabañas de madera con chimenea en Villalba de la Sierra o casas rurales en Uña y Tragacete (ej. Entre Piñas).',
+        scores: { arte: 5, magia: 4, naturaleza: 5, cultura: 4.5, comodidad: 4.5 },
+        atracciones: [
+          { nombre: 'Museo de Arte Abstracto (Casas Colgadas)', precio: 'Gratis', detalle: 'Colección de la Fundación Juan March colgada sobre la hoz del Huécar.' },
+          { nombre: 'Ciudad Encantada', precio: '7 € (jub. 6 €)', detalle: 'Esculturas naturales kársticas de cuento. Paseo circular fácil de 3 km.' },
+          { nombre: 'Nacimiento del Río Cuervo y Ventano del Diablo', precio: 'Gratis', detalle: 'Cascadas tobáceas espectaculares y mirador sobre el río Júcar.' },
+          { nombre: 'Catedral de Cuenca y Puente de San Pablo', precio: 'Catedral ~6 €', detalle: 'Gótico castellano con vidrieras modernas y casco Patrimonio UNESCO.' },
+          { nombre: 'Callejones de las Majadas y Laguna de Uña', precio: 'Gratis', detalle: 'Alternativa gratuita y mágica a la Ciudad Encantada.' }
+        ],
+        pros: ['Muy cerca de Madrid (2h)', 'Combina gran museo de arte con naturaleza espectacular', 'Paseos accesibles sin grandes desniveles'],
+        contras: ['Alojamientos con chimenea algo más caros en Navidad', 'Cuestas en el casco antiguo de Cuenca (hay bus urbano y ascensores)']
+      },
+      {
+        id: 'alberca',
+        nombre: 'Sierra de Francia y La Alberca',
+        provincia: 'Salamanca (Castilla y León)',
+        etiqueta: '≤ 3h Madrid · Pueblo de Cuento',
+        categoria: ['madrid3h', 'magia'],
+        emoji: '🕯️',
+        distanciaKm: 265,
+        tiempoCoche: '2h 50 min',
+        notaDistancia: '2h 50 min por A-6/A-50 vía Salamanca (último tramo de sierra con curvas suaves).',
+        climaDic: 'Frío húmedo de sierra (2°C – 10°C). Ambiente navideño mágico, olor a leña y castañas.',
+        resumen: 'Pueblos de entramado medieval, rituales ancestrales como la Moza de las Ánimas, arte rupestre en Las Batuecas y Navidad de cuento.',
+        preciosNoche: [145, 175, 215],
+        entradas4p: 30,
+        kmTotales: 680,
+        casasEjemplo: 'Casonas rehabilitadas con chimenea en La Alberca, Mogarraz, San Martín del Castañar o Miranda del Castañar.',
+        scores: { arte: 4.5, magia: 5, naturaleza: 5, cultura: 5, comodidad: 4.5 },
+        atracciones: [
+          { nombre: 'La Alberca y tradiciones mágicas', precio: 'Gratis', detalle: 'Primer pueblo Conjunto Histórico de España, iluminación navideña y rito de la Moza de las Ánimas.' },
+          { nombre: 'Valle de Las Batuecas (arte rupestre)', precio: 'Gratis', detalle: 'Sendero fácil hasta pinturas rupestres prehistóricas y monasterio carmelita.' },
+          { nombre: 'Mogarraz (El pueblo de los retratos)', precio: 'Gratis', detalle: 'Cientos de retratos pintados en las fachadas de piedra: museo vivo al aire libre.' },
+          { nombre: 'Peña de Francia (1.727 m)', precio: 'Gratis', detalle: 'Santuario en la cumbre con vistas panorámicas (revisar nieve en diciembre).' },
+          { nombre: 'San Martín y Miranda del Castañar', precio: 'Gratis', detalle: 'Pueblos medievales con castillo, castañares y excelente gastronomía ibérica.' }
+        ],
+        pros: ['El ambiente navideño más mágico de la comparativa', 'Arte rupestre + pueblos de cuento + gastronomía brutal', 'Visitas casi todas gratuitas'],
+        contras: ['El destino más caro en casas rurales durante Navidad', 'Al límite de las 3h y con alta demanda navideña']
+      },
+      {
+        id: 'siguenza',
+        nombre: 'Sigüenza y Pueblos Negros',
+        provincia: 'Guadalajara (Castilla-La Mancha)',
+        etiqueta: '≤ 3h Madrid · El Más Cercano',
+        categoria: ['madrid3h', 'comodo'],
+        emoji: '🏰',
+        distanciaKm: 130,
+        tiempoCoche: '1h 30 min',
+        notaDistancia: 'Solo 1h 30 min por A-2. Cero cansancio de carretera.',
+        climaDic: 'Frío castellano (0°C – 9°C). Nieblas mágicas entre tejados de pizarra negra.',
+        resumen: 'Ciudad medieval con El Doncel, el Barranco del Río Dulce y la arquitectura negra de pizarra a hora y media de Madrid.',
+        preciosNoche: [135, 160, 195],
+        entradas4p: 55,
+        kmTotales: 450,
+        casasEjemplo: 'Casitas de piedra y pizarra con chimenea en Sigüenza, Pelegrina, Valverde de los Arroyos o Campillo de Ranas.',
+        scores: { arte: 5, magia: 4, naturaleza: 4.5, cultura: 5, comodidad: 5 },
+        atracciones: [
+          { nombre: 'Catedral de Sigüenza y El Doncel', precio: '10 € (jub. 9 €)', detalle: 'Incluye Museo Diocesano y audioguía. Obra cumbre del arte gótico español.' },
+          { nombre: 'Castillo de Sigüenza y Casco Medieval', precio: 'Gratis', detalle: 'Parador en fortaleza medieval, plaza Mayor porticada y gran gastronomía.' },
+          { nombre: 'Pueblos Negros y Chorreras de Despeñalagua', precio: 'Gratis', detalle: 'Valverde de los Arroyos, Majaelrayo y cascada de 120 m en pizarra oscura.' },
+          { nombre: 'Barranco del Río Dulce (Pelegrina)', precio: 'Gratis', detalle: 'Paisaje de Félix Rodríguez de la Fuente, buitres y sendero muy cómodo.' },
+          { nombre: 'Atienza (a 25 min)', precio: 'Museos ~4 €', detalle: 'Villa medieval con castillo roquero y arte románico.' }
+        ],
+        pros: ['El viaje más corto y cómodo para todos (1h 30)', 'Patrimonio medieval y gastronomía de primer nivel', 'Más restaurantes abiertos en Navidad en Sigüenza'],
+        contras: ['Alojamientos navideños algo caros por cercanía a Madrid', 'Menos leyenda esotérica que Trasmoz o Soria']
+      }
+    ];
+
+    let activeFilter = 'all';
+    let selectedDetailId = null;
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        ['explorar', 'versus', 'presupuesto', 'votacion', 'consejos'].forEach(t => {
+          document.getElementById('tab-' + t).classList.toggle('hidden', t !== target);
+        });
+      });
+    });
+
+    document.querySelectorAll('.pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderCards();
+      });
+    });
+
+    function miniBar(label, val) {
+      return `
+        <div class="bar-row">
+          <span class="bar-label">${label}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${(val/5)*100}%"></div></div>
+          <span class="bar-val">${val}</span>
+        </div>
+      `;
+    }
+
+    function renderCards() {
+      const items = activeFilter === 'all' ? DESTINOS : DESTINOS.filter(d => d.categoria.includes(activeFilter));
+      document.getElementById('cards-grid').innerHTML = items.map(d => {
+        const est7n = d.preciosNoche[1] * 7;
+        return `
+          <article class="card dest-card ${selectedDetailId === d.id ? 'selected' : ''}" onclick="openDetail('${d.id}')">
+            <div>
+              <div class="dest-head">
+                <span class="badge">${d.etiqueta}</span>
+                <span style="font-size:12px;color:var(--muted);font-weight:600;">🚗 ${d.tiempoCoche}</span>
+              </div>
+              <div class="dest-title-row">
+                <span class="emoji">${d.emoji}</span>
+                <div>
+                  <h3 class="dest-name">${d.nombre}</h3>
+                  <p class="dest-prov">${d.provincia}</p>
+                </div>
+              </div>
+              <p class="dest-desc">${d.resumen}</p>
+              ${miniBar('Arte', d.scores.arte)}
+              ${miniBar('Magia', d.scores.magia)}
+              ${miniBar('Naturaleza', d.scores.naturaleza)}
+              ${miniBar('Comodidad', d.scores.comodidad)}
+            </div>
+            <div class="dest-foot">
+              <div>
+                <div style="font-size:11px;color:var(--muted);">Casa 7 noches (est.)</div>
+                <span class="price-big">~${est7n} €</span>
+                <span style="font-size:12px;color:var(--muted);">(${Math.round(est7n/4)} €/pers.)</span>
+              </div>
+              <span class="link-cta">Ver ficha →</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openDetail(id) {
+      selectedDetailId = id;
+      renderCards();
+      const d = DESTINOS.find(x => x.id === id);
+      const panel = document.getElementById('detail-panel');
+      panel.classList.remove('hidden');
+      panel.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border);">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:34px;">${d.emoji}</span>
+            <div>
+              <h2 style="margin:0;font-size:20px;color:var(--primary);">${d.nombre}</h2>
+              <div style="font-size:13px;color:var(--muted);">${d.provincia} · 🚗 ${d.tiempoCoche} (${d.distanciaKm} km desde Madrid) · ${d.notaDistancia}</div>
+            </div>
+          </div>
+          <button class="btn no-print" onclick="closeDetail()">✕ Cerrar</button>
+        </div>
+
+        <div class="info-tiles">
+          <div class="tile">
+            <div class="tile-title">🏠 Casa rural con chimenea (4 pers.)</div>
+            <div style="color:var(--muted);margin-bottom:6px;">${d.casasEjemplo}</div>
+            <strong>Navidad: ${d.preciosNoche[0]}–${d.preciosNoche[2]} €/noche (~${d.preciosNoche[0]*7}–${d.preciosNoche[2]*7} € / 7 noches)</strong>
+          </div>
+          <div class="tile">
+            <div class="tile-title">❄️ Clima habitual en diciembre</div>
+            <div style="color:var(--muted);">${d.climaDic}</div>
+          </div>
+          <div class="tile">
+            <div class="tile-title">🎟️ Entradas + Gasolina (4 pers.)</div>
+            <div style="font-size:18px;font-weight:800;color:var(--primary);">~${d.entradas4p} € en entradas</div>
+            <div style="color:var(--muted);">Gasolina aprox. ida/vuelta + rutas: ~${Math.round(d.kmTotales*0.12)} €</div>
+          </div>
+        </div>
+
+        <h3 style="margin:10px 0 8px;font-size:15px;">✨ Imprescindibles y precios orientativos</h3>
+        <div class="attr-grid">
+          ${d.atracciones.map(a => `
+            <div class="attr-item">
+              <div class="attr-top">
+                <span>${a.nombre}</span>
+                <span class="price-tag">${a.precio}</span>
+              </div>
+              <div style="color:var(--muted);">${a.detalle}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="grid-2">
+          <div class="tile">
+            <div class="tile-title" style="color:var(--good);">👍 Lo mejor para vuestro grupo</div>
+            <ul style="margin:6px 0 0;padding-left:18px;color:var(--muted);">
+              ${d.pros.map(p => `<li>${p}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="tile">
+            <div class="tile-title" style="color:var(--warn);">⚠️ Puntos a tener en cuenta</div>
+            <ul style="margin:6px 0 0;padding-left:18px;color:var(--muted);">
+              ${d.contras.map(c => `<li>${c}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeDetail() {
+      selectedDetailId = null;
+      document.getElementById('detail-panel').classList.add('hidden');
+      renderCards();
+    }
+
+    function initVersus() {
+      const selA = document.getElementById('vs-a');
+      const selB = document.getElementById('vs-b');
+      const opts = DESTINOS.map(d => `<option value="${d.id}">${d.emoji} ${d.nombre} (${d.tiempoCoche})</option>`).join('');
+      selA.innerHTML = opts;
+      selB.innerHTML = opts;
+      selA.value = 'trasmoz';
+      selB.value = 'ardales';
+      selA.addEventListener('change', renderVersus);
+      selB.addEventListener('change', renderVersus);
+      renderVersus();
+    }
+
+    function renderVersus() {
+      const a = DESTINOS.find(x => x.id === document.getElementById('vs-a').value);
+      const b = DESTINOS.find(x => x.id === document.getElementById('vs-b').value);
+      document.getElementById('versus-content').innerHTML = [a, b].map(d => `
+        <div class="card" style="padding:18px;">
+          <div style="display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:12px;">
+            <span style="font-size:30px;">${d.emoji}</span>
+            <div>
+              <h3 style="margin:0;font-size:17px;">${d.nombre}</h3>
+              <div style="font-size:12px;color:var(--muted);">${d.provincia} · 🚗 ${d.tiempoCoche}</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+            <div class="tile"><div style="font-size:11px;color:var(--muted);">Casa 7 noches (est.)</div><strong style="font-size:16px;color:var(--primary);">~${d.preciosNoche[1]*7} €</strong></div>
+            <div class="tile"><div style="font-size:11px;color:var(--muted);">Entradas + Gasolina</div><strong style="font-size:16px;">~${d.entradas4p + Math.round(d.kmTotales*0.12)} €</strong></div>
+          </div>
+          ${miniBar('Arte', d.scores.arte)}
+          ${miniBar('Magia', d.scores.magia)}
+          ${miniBar('Naturaleza', d.scores.naturaleza)}
+          ${miniBar('Cultura', d.scores.cultura)}
+          ${miniBar('Comodidad', d.scores.comodidad)}
+          <div style="margin-top:12px;font-size:13px;">
+            <strong>❄️ Clima:</strong> <span style="color:var(--muted);">${d.climaDic}</span>
+          </div>
+          <div style="margin-top:10px;font-size:13px;">
+            <strong>🎯 Top planes:</strong>
+            <ul style="margin:4px 0 0;padding-left:18px;color:var(--muted);">
+              ${d.atracciones.slice(0,4).map(x => `<li><strong style="color:var(--text);">${x.nombre}</strong> (${x.precio})</li>`).join('')}
+            </ul>
+          </div>
+          <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:12.5px;color:var(--warn);">
+            <strong>⚠️ Ojo:</strong> ${d.contras.join(' · ')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderBudget() {
+      const nights = parseInt(document.getElementById('calc-nights').value, 10);
+      const tier = parseInt(document.getElementById('calc-tier').value, 10);
+      const foodDay = parseInt(document.getElementById('calc-food').value, 10);
+      const tierNames = ['Económica con chimenea', 'Estándar con chimenea', 'Con encanto extra'];
+
+      document.getElementById('lbl-nights').textContent = `${nights} noches`;
+      document.getElementById('lbl-tier').textContent = tierNames[tier];
+      document.getElementById('lbl-food').textContent = `${foodDay} € / día`;
+
+      const rows = DESTINOS.map(d => {
+        const casa = d.preciosNoche[tier] * nights;
+        const gas = Math.round(d.kmTotales * 0.12);
+        const entradas = d.entradas4p;
+        const comida = foodDay * nights;
+        const total = casa + gas + entradas + comida;
+        return { d, casa, gas, entradas, comida, total };
+      }).sort((a, b) => a.total - b.total);
+
+      const maxTotal = Math.max(...rows.map(r => r.total));
+      document.getElementById('budget-results').innerHTML = rows.map((r, i) => `
+        <div class="card budget-row">
+          <div class="budget-top">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="badge">#${i+1}</span>
+              <span style="font-size:18px;">${r.d.emoji}</span>
+              <strong>${r.d.nombre}</strong>
+              <span style="font-size:12px;color:var(--muted);">(${r.d.tiempoCoche})</span>
+            </div>
+            <div>
+              <span class="price-big">${r.total.toLocaleString('es-ES')} €</span>
+              <span style="font-size:12px;color:var(--muted);"> (${Math.round(r.total/4)} €/pers. · ${Math.round(r.total/2)} €/pareja)</span>
+            </div>
+          </div>
+          <div class="bar-track" style="height:9px;"><div class="bar-fill" style="width:${Math.round((r.total/maxTotal)*100)}%"></div></div>
+          <div class="budget-meta">
+            <span>🏠 Casa: <strong>${r.casa} €</strong></span>
+            <span>🍽️ Comida: <strong>${r.comida} €</strong></span>
+            <span>⛽ Gasolina: <strong>${r.gas} €</strong></span>
+            <span>🎟️ Entradas: <strong>${r.entradas} €</strong></span>
+          </div>
+        </div>
+      `).join('');
+    }
+    ['calc-nights', 'calc-tier', 'calc-food'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderBudget);
+    });
+
+    const VOTERS = ['tu', 'pareja', 'suegro', 'suegra'];
+    const STORAGE_KEY = 'navidad_familiar_votos_portable_v1';
+    let votes = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      const init = {};
+      DESTINOS.forEach(d => { init[d.id] = { tu: 0, pareja: 0, suegro: 0, suegra: 0 }; });
+      return init;
+    })();
+
+    function saveVotes() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(votes)); } catch (e) {}
+    }
+    function setVote(destId, voter, val) {
+      votes[destId][voter] = parseInt(val, 10);
+      saveVotes();
+      renderVotes();
+    }
+    function resetVotes() {
+      DESTINOS.forEach(d => { votes[d.id] = { tu: 0, pareja: 0, suegro: 0, suegra: 0 }; });
+      saveVotes();
+      renderVotes();
+    }
+    function renderVotes() {
+      const totals = DESTINOS.map(d => {
+        const v = votes[d.id] || { tu: 0, pareja: 0, suegro: 0, suegra: 0 };
+        return { d, sum: VOTERS.reduce((acc, k) => acc + (v[k] || 0), 0) };
+      }).sort((a, b) => b.sum - a.sum);
+
+      const medals = ['🥇', '🥈', '🥉'];
+      document.getElementById('podium').innerHTML = totals.slice(0, 3).map((t, i) => `
+        <div class="podium-item">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:22px;">${medals[i]}</span>
+            <div>
+              <div style="font-weight:700;font-size:14px;">${t.d.emoji} ${t.d.nombre}</div>
+              <div style="font-size:12px;color:var(--muted);">${t.d.tiempoCoche}</div>
+            </div>
+          </div>
+          <strong style="font-size:16px;color:var(--primary);">${t.sum} / 20</strong>
+        </div>
+      `).join('');
+
+      document.getElementById('vote-table-body').innerHTML = DESTINOS.map(d => {
+        const v = votes[d.id] || { tu: 0, pareja: 0, suegro: 0, suegra: 0 };
+        const sum = VOTERS.reduce((acc, k) => acc + (v[k] || 0), 0);
+        return `
+          <tr>
+            <td><strong>${d.emoji} ${d.nombre}</strong></td>
+            ${VOTERS.map(voter => `
+              <td style="text-align:center;">
+                <select onchange="setVote('${d.id}','${voter}',this.value)" style="width:auto;padding:5px 8px;font-size:13px;">
+                  ${[0,1,2,3,4,5].map(n => `<option value="${n}" ${v[voter]===n?'selected':''}>${n===0?'–':n+' ★'}</option>`).join('')}
+                </select>
+              </td>
+            `).join('')}
+            <td style="text-align:right;font-weight:800;font-size:15px;color:var(--primary);">${sum}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    renderCards();
+    initVersus();
+    renderBudget();
+    renderVotes();
+  </script>
+</body>
+</html>
