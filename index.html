@@ -1,25 +1,50 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vacaciones de Navidad (23–30 Dic) · Guía Interactiva Familiar</title>
+  <title>Vacaciones de Navidad (23–30 Dic) — Guía con Mapa y Header Visual</title>
   <style>
-    :root {
-      --bg: #f7f4ef;
-      --card: #ffffff;
-      --card-soft: #faf8f5;
-      --border: #e5dfd5;
-      --text: #1f2421;
-      --muted: #5c635e;
-      --primary: #1b4332;
-      --primary-light: #e8f3ee;
-      --accent: #b45309;
-      --accent-soft: #fef3c7;
-      --good: #15803d;
-      --warn: #b45309;
-      --radius: 16px;
-      --shadow: 0 2px 12px rgba(27, 67, 50, 0.06);
+    :root,
+    [data-theme="dark"] {
+      --bg: #101211;
+      --card: #171A18;
+      --card-soft: #1F2321;
+      --border: rgba(242, 239, 233, 0.11);
+      --border-strong: rgba(242, 239, 233, 0.24);
+      --text: #F2EFE9;
+      --muted: #9BA29D;
+      --primary: #E2A047;
+      --primary-ink: #14120E;
+      --primary-light: rgba(226, 160, 71, 0.14);
+      --accent: #6EE7B7;
+      --accent-soft: rgba(110, 231, 183, 0.12);
+      --good: #6EE7B7;
+      --warn: #FBBF24;
+      --track: rgba(242, 239, 233, 0.1);
+      --fav-bg: rgba(226, 160, 71, 0.08);
+      --radius: 12px;
+      --shadow: none;
+    }
+    [data-theme="light"] {
+      --bg: #F6F4EF;
+      --card: #FFFFFF;
+      --card-soft: #EFECE5;
+      --border: rgba(24, 28, 25, 0.12);
+      --border-strong: rgba(24, 28, 25, 0.26);
+      --text: #161A17;
+      --muted: #565E58;
+      --primary: #1B4332;
+      --primary-ink: #FFFFFF;
+      --primary-light: #E6F0EB;
+      --accent: #9A4708;
+      --accent-soft: #F9EDE1;
+      --good: #15803D;
+      --warn: #9A4708;
+      --track: #E5E1D8;
+      --fav-bg: #FFFBF0;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(22, 26, 23, 0.06);
     }
     * { box-sizing: border-box; }
     body {
@@ -27,13 +52,412 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       font-size: 15px;
+      -webkit-font-smoothing: antialiased;
     }
     .wrap {
-      max-width: 1120px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 0 24px 64px;
+    }
+    .hero-banner {
+      position: relative;
+      margin: 20px 0 0;
+      min-height: 220px;
+      border-radius: 10px 10px 0 0;
+      overflow: hidden;
+      background-color: #161A18;
+      background-image: linear-gradient(90deg, rgba(14, 17, 16, 0.88) 0%, rgba(14, 17, 16, 0.56) 55%, rgba(14, 17, 16, 0.22) 100%), url('./hero-invierno.jpg');
+      background-size: cover;
+      background-position: center 45%;
+      display: flex;
+      align-items: flex-end;
+      padding: 28px 32px;
+      color: #F6F3EC;
+    }
+    .hero-banner-content {
+      max-width: 620px;
+    }
+    .hero-kicker-line {
+      font-size: 13px;
+      color: rgba(246, 243, 236, 0.82);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .hero-banner h1 {
+      margin: 0 0 8px;
+      font-family: Georgia, "Iowan Old Style", ui-serif, serif;
+      font-weight: 400;
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .hero-banner p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.48;
+      color: rgba(246, 243, 236, 0.88);
+      max-width: 56ch;
+    }
+    .app-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      margin-bottom: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+    .app-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .split-workspace {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 38px;
+      align-items: start;
+    }
+    .split-sidebar {
+      position: sticky;
+      top: 72px;
+      border-right: 1px solid var(--border);
+      padding-right: 26px;
+    }
+    .map-card {
+      margin-bottom: 16px;
+      padding: 12px 12px 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .map-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .map-caption strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .spain-map {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .map-land {
+      fill: var(--card-soft);
+      stroke: var(--border-strong);
+      stroke-width: 1.2;
+    }
+    .map-radius {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1;
+      stroke-dasharray: 4 4;
+      opacity: 0.45;
+    }
+    .map-route {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+    }
+    .map-pin {
+      cursor: pointer;
+    }
+    .map-pin circle {
+      fill: var(--card);
+      stroke: var(--muted);
+      stroke-width: 1.8;
+      transition: fill .15s ease, stroke .15s ease;
+    }
+    .map-pin text {
+      fill: var(--muted);
+      font-size: 9.5px;
+      font-weight: 600;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      paint-order: stroke;
+      stroke: var(--card);
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+    .map-pin:hover circle {
+      stroke: var(--text);
+    }
+    .map-pin.active circle {
+      fill: var(--primary);
+      stroke: var(--primary);
+    }
+    .map-pin.active text {
+      fill: var(--text);
+      font-weight: 700;
+    }
+    .map-madrid circle {
+      fill: var(--text);
+    }
+    .map-madrid text {
+      fill: var(--text);
+      font-size: 9px;
+      font-weight: 700;
+      paint-order: stroke;
+      stroke: var(--card);
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+    .sidebar-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .dest-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .dest-row {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      border-left: 3px solid transparent;
+      padding: 12px 10px 12px 12px;
+      text-align: left;
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      transition: background-color .14s ease, border-color .14s ease;
+    }
+    .dest-row:hover {
+      background: var(--card);
+    }
+    .dest-row.selected {
+      background: var(--card);
+      border-left-color: var(--primary);
+    }
+    .dest-row:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+    .dest-row-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .dest-row-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .dest-row-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .split-stage {
+      min-width: 0;
+    }
+    .stage-head {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .stage-meta-line {
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .stage-title {
+      margin: 4px 0 6px;
+      font-family: Georgia, "Iowan Old Style", ui-serif, serif;
+      font-weight: 400;
+      font-size: clamp(1.8rem, 3vw, 2.45rem);
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--text);
+    }
+    .stage-lead {
+      margin: 10px 0 0;
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 66ch;
+      line-height: 1.55;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      gap: 16px;
+    }
+    .kpi-cell {
+      padding-right: 16px;
+      border-right: 1px solid var(--border);
+    }
+    .kpi-cell:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .profile-line {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .profile-line strong {
+      color: var(--text);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .stage-section {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .stage-section:last-child {
+      border-bottom: none;
+    }
+    .stage-section h3 {
+      margin: 0 0 12px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .clean-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .clean-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 18px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+    }
+    .clean-item:first-child {
+      border-top: none;
+      padding-top: 2px;
+    }
+    .clean-item-main {
+      min-width: 0;
+      flex: 1;
+    }
+    .clean-item-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .clean-item-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.48;
+    }
+    .clean-item-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+    .price-inline {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .pros-cons-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      padding-top: 22px;
+    }
+    .pros-cons-split h4 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .pros-cons-split ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    @media (max-width: 920px) {
+      .hero-banner {
+        min-height: 190px;
+        padding: 22px 20px;
+        margin-top: 12px;
+      }
+      .split-workspace {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .split-sidebar {
+        position: static;
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 14px;
+      }
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-cell { border-right: none; padding-right: 0; }
+      .pros-cons-split {
+        grid-template-columns: 1fr;
+      }
+      .clean-item {
+        flex-direction: column;
+        gap: 6px;
+      }
+      .clean-item-side {
+        align-items: flex-start;
+        text-align: left;
+      }
     }
     .card {
       background: var(--card);
@@ -42,20 +466,21 @@
       box-shadow: var(--shadow);
     }
     header.card {
-      padding: 22px 24px 18px;
-      margin-bottom: 20px;
+      padding: 26px 26px 20px;
+      margin-bottom: 22px;
+      border-color: var(--border-strong);
     }
     .badges {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .badge {
       font-size: 12px;
       font-weight: 600;
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: 6px;
       background: var(--primary-light);
       color: var(--primary);
     }
@@ -64,29 +489,40 @@
       color: var(--accent);
     }
     h1 {
-      margin: 0 0 6px;
-      font-size: 24px;
-      line-height: 1.25;
-      color: var(--primary);
+      margin: 0 0 8px;
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--text);
+      text-wrap: balance;
     }
     .subtitle {
       margin: 0;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 15px;
+      max-width: 66ch;
     }
     .header-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 14px;
+      gap: 16px;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
     }
     .btn {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--card-soft);
       color: var(--text);
-      padding: 8px 14px;
-      border-radius: 10px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-family: inherit;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -99,38 +535,44 @@
     }
     .btn-primary {
       background: var(--primary);
-      color: #fff;
+      color: var(--primary-ink);
       border-color: var(--primary);
     }
     .tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
-      padding-top: 16px;
-      margin-top: 16px;
+      padding-top: 18px;
+      margin-top: 18px;
       border-top: 1px solid var(--border);
     }
     .tab-btn {
       white-space: nowrap;
-      border: 1px solid var(--border);
-      background: var(--card-soft);
-      color: var(--text);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
       padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 13px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
+      transition: background-color .15s ease, color .15s ease;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--card-soft);
     }
     .tab-btn.active {
       background: var(--primary);
-      color: #fff;
+      color: var(--primary-ink);
       border-color: var(--primary);
     }
     .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 18px;
       align-items: center;
       justify-content: space-between;
     }
@@ -138,38 +580,42 @@
     .pill {
       border: 1px solid var(--border);
       background: var(--card);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 999px;
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-family: inherit;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      transition: border-color .15s ease, color .15s ease;
     }
+    .pill:hover { color: var(--text); border-color: var(--border-strong); }
     .pill.active {
       background: var(--primary);
-      color: #fff;
+      color: var(--primary-ink);
       border-color: var(--primary);
     }
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+      gap: 18px;
     }
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
     }
     .dest-card {
-      padding: 18px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      transition: border-color .15s ease;
+      gap: 16px;
+      transition: border-color .15s ease, background-color .15s ease;
     }
     .dest-card:hover {
-      border-color: var(--primary);
+      border-color: var(--border-strong);
+      background: var(--card-soft);
     }
     .dest-trigger {
       display: flex;
@@ -188,13 +634,14 @@
     }
     .dest-card.selected {
       border: 2px solid var(--primary);
+      background: var(--card-soft);
     }
     .dest-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .dest-title-row {
       display: flex;
@@ -202,22 +649,22 @@
       gap: 10px;
       margin-bottom: 6px;
     }
-    .emoji { font-size: 28px; line-height: 1; }
-    .dest-name { margin: 0; font-size: 16px; font-weight: 700; }
-    .dest-prov { margin: 0; font-size: 12px; color: var(--muted); }
-    .dest-desc { margin: 8px 0 10px; font-size: 13px; color: var(--muted); }
+    .emoji { font-size: 26px; line-height: 1; }
+    .dest-name { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+    .dest-prov { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+    .dest-desc { margin: 10px 0 12px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
     .bar-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      margin-bottom: 4px;
+      gap: 10px;
+      font-size: 12.5px;
+      margin-bottom: 5px;
     }
-    .bar-label { width: 78px; color: var(--muted); }
+    .bar-label { width: 82px; color: var(--muted); }
     .bar-track {
       flex: 1;
-      height: 7px;
-      background: #ece7df;
+      height: 6px;
+      background: var(--track);
       border-radius: 99px;
       overflow: hidden;
     }
@@ -226,64 +673,65 @@
       background: var(--primary);
       border-radius: 99px;
     }
-    .bar-val { width: 24px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .bar-val { width: 24px; text-align: right; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
     .dest-foot {
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-end;
       font-size: 13px;
     }
-    .price-big { font-size: 16px; font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; }
+    .price-big { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: var(--primary); font-variant-numeric: tabular-nums; }
     .link-cta { color: var(--accent); font-weight: 700; }
     .detail-box {
-      margin-top: 20px;
-      padding: 22px;
+      margin-top: 24px;
+      padding: 26px;
       border: 2px solid var(--primary);
     }
     .info-tiles {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin: 16px 0;
+      gap: 14px;
+      margin: 18px 0;
     }
     .tile {
       background: var(--card-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px;
-      font-size: 13px;
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 13.5px;
     }
-    .tile-title { font-weight: 700; margin-bottom: 4px; }
+    .tile-title { font-weight: 700; margin-bottom: 6px; color: var(--text); }
     .attr-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px;
-      margin: 12px 0 18px;
+      gap: 12px;
+      margin: 12px 0 20px;
     }
     .attr-item {
       background: var(--card-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 13px;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 13.5px;
     }
     .attr-top {
       display: flex;
       justify-content: space-between;
       gap: 8px;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     .price-tag {
       font-size: 12px;
       background: var(--primary-light);
       color: var(--primary);
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 6px;
       white-space: nowrap;
       height: fit-content;
+      font-variant-numeric: tabular-nums;
     }
     .hidden { display: none !important; }
     select, input[type="range"] {
@@ -291,24 +739,24 @@
       font-family: inherit;
     }
     select {
-      padding: 9px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-soft);
       color: var(--text);
       font-size: 14px;
     }
     input[type="range"] { accent-color: var(--primary); }
-    .calc-panel { padding: 20px; margin-bottom: 16px; }
+    .calc-panel { padding: 22px; margin-bottom: 18px; }
     .calc-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 12px;
+      gap: 18px;
+      margin-top: 14px;
     }
     .budget-row {
-      padding: 16px;
-      margin-bottom: 10px;
+      padding: 18px;
+      margin-bottom: 12px;
     }
     .budget-top {
       display: flex;
@@ -316,27 +764,28 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .budget-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 16px;
       font-size: 13px;
       color: var(--muted);
-      margin-top: 8px;
+      margin-top: 10px;
+      font-variant-numeric: tabular-nums;
     }
     .podium {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
     .podium-item {
       background: var(--card-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 10px;
+      padding: 15px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -345,39 +794,39 @@
       width: 100%;
       border-collapse: collapse;
       min-width: 560px;
-      font-size: 13px;
+      font-size: 13.5px;
     }
     th, td {
-      padding: 10px 8px;
+      padding: 11px 9px;
       border-bottom: 1px solid var(--border);
       text-align: left;
     }
     th { color: var(--muted); font-weight: 700; }
     .table-wrap { overflow-x: auto; padding: 18px; margin-top: 16px; }
     .vs-bar {
-      padding: 16px;
+      padding: 18px;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
-      gap: 12px;
+      gap: 14px;
       align-items: end;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .links-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 14px 0 6px;
+      margin: 16px 0 8px;
     }
     .link-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
       background: var(--card-soft);
       color: var(--text);
       transition: border-color .15s ease, background-color .15s ease, color .15s ease;
@@ -389,25 +838,25 @@
     }
     .link-btn-primary {
       background: var(--primary);
-      color: #fff;
+      color: var(--primary-ink);
       border-color: var(--primary);
     }
     .link-btn-primary:hover {
-      background: #143326;
-      color: #fff;
+      opacity: 0.92;
+      color: var(--primary-ink);
     }
     .card-quick-links {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      margin-top: 8px;
+      margin-top: 4px;
     }
     .mini-link {
       text-decoration: none;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 6px;
       background: var(--primary-light);
       color: var(--primary);
       border: 1px solid transparent;
@@ -417,8 +866,8 @@
     }
     .attr-link {
       display: inline-block;
-      margin-top: 6px;
-      font-size: 12px;
+      margin-top: 7px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--accent);
       text-decoration: none;
@@ -426,54 +875,62 @@
     .attr-link:hover { text-decoration: underline; }
     @media (max-width: 640px) {
       .vs-bar { grid-template-columns: 1fr; }
-      h1 { font-size: 20px; }
+      header.card { padding: 20px 18px 16px; }
     }
     @media print {
       .no-print { display: none !important; }
-      body { background: #fff; }
-      .card { box-shadow: none; }
+      body { background: #fff; color: #111; }
+      .card { box-shadow: none; border-color: #ccc; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="card">
-      <div class="header-top">
-        <div>
-          <div class="badges">
-            <span class="badge">23 – 30 de diciembre (7 noches)</span>
-            <span class="badge">4 personas</span>
-            <span class="badge badge-warm">Casa rural con chimenea</span>
-          </div>
-          <h1>Vacaciones de Navidad en Familia</h1>
-          <p class="subtitle">Trasmoz (Moncayo), Ardales (Málaga) y 4 destinos de arte, leyendas, naturaleza y cultura a ≤ 3 horas de Madrid.</p>
-        </div>
-        <button class="btn no-print" onclick="window.print()">Imprimir / Guardar PDF</button>
+    <header class="hero-banner">
+      <div class="hero-banner-content">
+        <div class="hero-kicker-line">23 – 30 de diciembre (7 noches), 4 personas, casa rural con chimenea</div>
+        <h1>Navidad en familia: 6 destinos rurales</h1>
+        <p>Comparativa interactiva desde Madrid entre Trasmoz (Moncayo), Ardales (Málaga) y cuatro comarcas de invierno a menos de tres horas.</p>
       </div>
-
-      <nav class="tabs no-print">
-        <button class="tab-btn active" data-tab="explorar">Explorar Destinos (6)</button>
-        <button class="tab-btn" data-tab="versus">Comparar Cara a Cara</button>
-        <button class="tab-btn" data-tab="presupuesto">Calculadora Presupuesto</button>
-        <button class="tab-btn" data-tab="votacion">Votación Familiar</button>
-        <button class="tab-btn" data-tab="consejos">Avisos Navidad</button>
-      </nav>
     </header>
 
-    <!-- EXPLORAR -->
-    <section id="tab-explorar">
-      <div class="filters no-print">
-        <div class="filter-group">
-          <button class="pill active" data-filter="all">Todos (6)</button>
-          <button class="pill" data-filter="propuestos">Vuestras 2 ideas (Trasmoz / Ardales)</button>
-          <button class="pill" data-filter="madrid3h">≤ 3h de Madrid (4)</button>
-          <button class="pill" data-filter="magia">Top Magia y Leyendas</button>
-          <button class="pill" data-filter="comodo">Más cómodos para todos</button>
-        </div>
-        <span style="font-size:12px;color:var(--muted);">Pulsa en cualquier tarjeta para ver el detalle completo</span>
+    <div class="app-topbar">
+      <nav class="app-nav no-print" aria-label="Secciones">
+        <button class="tab-btn active" data-tab="explorar">Destinos (6)</button>
+        <button class="tab-btn" data-tab="versus">Cara a Cara</button>
+        <button class="tab-btn" data-tab="presupuesto">Presupuesto</button>
+        <button class="tab-btn" data-tab="votacion">Votación</button>
+        <button class="tab-btn" data-tab="consejos">Avisos</button>
+      </nav>
+
+      <div class="header-actions no-print">
+        <button type="button" class="btn" id="btnThemeToggle" onclick="toggleTheme()">Modo claro</button>
+        <button type="button" class="btn" onclick="window.print()">Imprimir / PDF</button>
       </div>
-      <div id="cards-grid" class="grid-3"></div>
-      <div id="detail-panel" class="card detail-box hidden"></div>
+    </div>
+
+    <!-- EXPLORAR (MAPA INTERACTIVO + MASTER-DETAIL) -->
+    <section id="tab-explorar">
+      <div class="split-workspace">
+        <aside class="split-sidebar no-print" aria-label="Mapa y lista de destinos">
+          <div class="map-card">
+            <div class="map-caption">
+              <strong>Mapa desde Madrid</strong>
+              <span>Anillo punteado: ≤ 3h</span>
+            </div>
+            <div id="spain-map-wrap"></div>
+          </div>
+          <div class="sidebar-filters">
+            <button class="pill active" data-filter="all">Todos (6)</button>
+            <button class="pill" data-filter="propuestos">Vuestras 2 ideas</button>
+            <button class="pill" data-filter="madrid3h">≤ 3h Madrid</button>
+            <button class="pill" data-filter="magia">Magia</button>
+            <button class="pill" data-filter="comodo">Cómodos</button>
+          </div>
+          <div id="cards-grid" class="dest-list"></div>
+        </aside>
+        <div id="detail-panel" class="split-stage"></div>
+      </div>
     </section>
 
     <!-- VERSUS -->
@@ -829,167 +1286,225 @@
       `;
     }
 
+    const MAP_COORDS = {
+      madrid: { x: 146, y: 120 },
+      trasmoz: { x: 196, y: 74, label: 'Trasmoz', lx: 204, ly: 77 },
+      soria: { x: 162, y: 76, label: 'Soria', lx: 150, ly: 63 },
+      siguenza: { x: 169, y: 102, label: 'Sigüenza', lx: 177, ly: 105 },
+      cuenca: { x: 185, y: 132, label: 'Cuenca', lx: 193, ly: 135 },
+      alberca: { x: 96, y: 112, label: 'La Alberca', lx: 78, ly: 101 },
+      ardales: { x: 122, y: 208, label: 'Ardales', lx: 131, ly: 211 }
+    };
+
+    function renderMap(activeId) {
+      const m = MAP_COORDS.madrid;
+      const sel = MAP_COORDS[activeId] || MAP_COORDS.trasmoz;
+      const pins = DESTINOS.map(d => {
+        const c = MAP_COORDS[d.id];
+        if (!c) return '';
+        const isActive = d.id === activeId;
+        return `
+          <g class="map-pin ${isActive ? 'active' : ''}" role="button" tabindex="0" aria-label="Seleccionar ${d.nombre}"
+             onclick="openDetail('${d.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDetail('${d.id}');}">
+            <circle cx="${c.x}" cy="${c.y}" r="${isActive ? 5.5 : 4}" />
+            <text x="${c.lx}" y="${c.ly}">${c.label}</text>
+          </g>
+        `;
+      }).join('');
+
+      document.getElementById('spain-map-wrap').innerHTML = `
+        <svg class="spain-map" viewBox="0 0 300 245" aria-label="Mapa de España con distancias desde Madrid">
+          <path class="map-land" d="M 52 54 C 76 38, 128 34, 178 40 C 216 44, 256 56, 274 70 C 266 94, 246 116, 232 138 C 222 158, 212 184, 190 202 C 166 220, 134 230, 108 228 C 90 226, 76 210, 68 192 C 62 172, 58 144, 54 114 C 50 88, 42 68, 52 54 Z" />
+          <circle class="map-radius" cx="${m.x}" cy="${m.y}" r="56" />
+          <line class="map-route" x1="${m.x}" y1="${m.y}" x2="${sel.x}" y2="${sel.y}" />
+          <g class="map-madrid">
+            <circle cx="${m.x}" cy="${m.y}" r="3.5" />
+            <text x="${m.x - 38}" y="${m.y + 3}">Madrid</text>
+          </g>
+          ${pins}
+        </svg>
+      `;
+    }
+
     function renderCards() {
       const items = activeFilter === 'all' ? DESTINOS : DESTINOS.filter(d => d.categoria.includes(activeFilter));
+      if (items.length && !items.some(d => d.id === selectedDetailId)) {
+        selectedDetailId = items[0].id;
+        openDetail(selectedDetailId, true);
+        return;
+      }
+      renderMap(selectedDetailId || items[0]?.id || 'trasmoz');
       document.getElementById('cards-grid').innerHTML = items.map(d => {
         const est7n = d.preciosNoche[1] * 7;
         return `
-          <article class="card dest-card ${selectedDetailId === d.id ? 'selected' : ''}">
-            <button type="button" class="dest-trigger" onclick="openDetail('${d.id}')" aria-expanded="${selectedDetailId === d.id}">
-              <div>
-                <div class="dest-head">
-                  <span class="badge">${d.etiqueta}</span>
-                  <span style="font-size:12px;color:var(--muted);font-weight:600;">${d.tiempoCoche}</span>
-                </div>
-                <div class="dest-title-row">
-                  <span class="emoji" aria-hidden="true">${d.emoji}</span>
-                  <div>
-                    <h3 class="dest-name">${d.nombre}</h3>
-                    <p class="dest-prov">${d.provincia}</p>
-                  </div>
-                </div>
-                <p class="dest-desc">${d.resumen}</p>
-                ${miniBar('Arte', d.scores.arte)}
-                ${miniBar('Magia', d.scores.magia)}
-                ${miniBar('Naturaleza', d.scores.naturaleza)}
-                ${miniBar('Comodidad', d.scores.comodidad)}
-              </div>
-              <div class="dest-foot">
-                <div>
-                  <div style="font-size:11px;color:var(--muted);">Casa 7 noches (est.)</div>
-                  <span class="price-big">~${est7n} €</span>
-                  <span style="font-size:12px;color:var(--muted);">(${Math.round(est7n/4)} €/pers.)</span>
-                </div>
-                <span class="link-cta">Ver ficha</span>
-              </div>
-            </button>
-            <div class="card-quick-links no-print">
-              <a class="mini-link" href="${d.links.booking}" target="_blank" rel="noopener">Casas (23-30 dic)</a>
-              <a class="mini-link" href="${d.links.rural}" target="_blank" rel="noopener">EscapadaRural</a>
-              <a class="mini-link" href="${d.links.maps}" target="_blank" rel="noopener">Ruta Maps</a>
+          <button type="button" class="dest-row ${selectedDetailId === d.id ? 'selected' : ''}" onclick="openDetail('${d.id}')" aria-current="${selectedDetailId === d.id ? 'true' : 'false'}">
+            <div>
+              <div class="dest-row-name">${d.nombre}</div>
+              <div class="dest-row-sub">${d.provincia}, ${d.tiempoCoche}</div>
             </div>
-          </article>
+            <div class="dest-row-price">~${est7n} €</div>
+          </button>
         `;
       }).join('');
     }
 
-    function openDetail(id) {
+    function openDetail(id, skipScroll) {
       selectedDetailId = id;
-      renderCards();
+      renderMap(id);
+      const items = activeFilter === 'all' ? DESTINOS : DESTINOS.filter(d => d.categoria.includes(activeFilter));
+      document.getElementById('cards-grid').innerHTML = items.map(item => {
+        const est7n = item.preciosNoche[1] * 7;
+        return `
+          <button type="button" class="dest-row ${selectedDetailId === item.id ? 'selected' : ''}" onclick="openDetail('${item.id}')" aria-current="${selectedDetailId === item.id ? 'true' : 'false'}">
+            <div>
+              <div class="dest-row-name">${item.nombre}</div>
+              <div class="dest-row-sub">${item.provincia}, ${item.tiempoCoche}</div>
+            </div>
+            <div class="dest-row-price">~${est7n} €</div>
+          </button>
+        `;
+      }).join('');
+
       const d = DESTINOS.find(x => x.id === id);
       const panel = document.getElementById('detail-panel');
-      panel.classList.remove('hidden');
+      const est7n = d.preciosNoche[1] * 7;
+      const gas = Math.round(d.kmTotales * 0.12);
       panel.innerHTML = `
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border);">
-          <div style="display:flex;align-items:center;gap:12px;">
-            <span style="font-size:34px;">${d.emoji}</span>
-            <div>
-              <h2 style="margin:0;font-size:20px;color:var(--primary);">${d.nombre}</h2>
-              <div style="font-size:13px;color:var(--muted);">${d.provincia}, ${d.tiempoCoche} (${d.distanciaKm} km desde Madrid). ${d.notaDistancia}</div>
-            </div>
+        <div class="stage-head">
+          <div class="stage-meta-line">${d.etiqueta} — ${d.tiempoCoche} (${d.distanciaKm} km desde Madrid)</div>
+          <h2 class="stage-title">${d.nombre}</h2>
+          <div style="font-size:13.5px;color:var(--muted);">${d.provincia}. ${d.notaDistancia}</div>
+          <p class="stage-lead">${d.resumen}</p>
+          <div class="links-bar no-print">
+            <a class="link-btn link-btn-primary" href="${d.links.booking}" target="_blank" rel="noopener">Ver casas 23–30 dic en Booking</a>
+            <a class="link-btn" href="${d.links.rural}" target="_blank" rel="noopener">EscapadaRural</a>
+            <a class="link-btn" href="${d.links.maps}" target="_blank" rel="noopener">Ruta en Maps</a>
+            <a class="link-btn" href="${d.links.turismo}" target="_blank" rel="noopener">Turismo oficial</a>
           </div>
-          <button class="btn no-print" onclick="closeDetail()">✕ Cerrar</button>
         </div>
 
-        <div class="links-bar no-print">
-          <a class="link-btn link-btn-primary" href="${d.links.booking}" target="_blank" rel="noopener">Ver casas 23–30 dic (4 pers.) en Booking</a>
-          <a class="link-btn" href="${d.links.rural}" target="_blank" rel="noopener">Casas rurales en la zona</a>
-          <a class="link-btn" href="${d.links.maps}" target="_blank" rel="noopener">Cómo llegar desde Madrid (Maps)</a>
-          <a class="link-btn" href="${d.links.turismo}" target="_blank" rel="noopener">Web oficial de turismo</a>
+        <div class="kpi-strip">
+          <div class="kpi-cell">
+            <div class="kpi-label">Casa 7 noches (4 pers.)</div>
+            <div class="kpi-value">~${est7n} €</div>
+            <div class="kpi-sub">${d.preciosNoche[0]}–${d.preciosNoche[2]} €/noche (${Math.round(est7n/4)} €/pers.)</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">Entradas principales</div>
+            <div class="kpi-value">~${d.entradas4p} €</div>
+            <div class="kpi-sub">Total estimado grupo de 4</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">Gasolina aprox.</div>
+            <div class="kpi-value">~${gas} €</div>
+            <div class="kpi-sub">Ida/vuelta + rutas (${d.kmTotales} km)</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">Clima en diciembre</div>
+            <div class="kpi-sub" style="color:var(--text);margin-top:2px;">${d.climaDic}</div>
+          </div>
         </div>
 
-        <div class="info-tiles">
-          <div class="tile">
-            <div class="tile-title">Casa rural con chimenea (4 pers.)</div>
-            <div style="color:var(--muted);margin-bottom:6px;">${d.casasEjemplo}</div>
-            <strong>Navidad: ${d.preciosNoche[0]}–${d.preciosNoche[2]} €/noche (~${d.preciosNoche[0]*7}–${d.preciosNoche[2]*7} € / 7 noches)</strong>
-          </div>
-          <div class="tile">
-            <div class="tile-title">Clima habitual en diciembre</div>
-            <div style="color:var(--muted);">${d.climaDic}</div>
-          </div>
-          <div class="tile">
-            <div class="tile-title">Entradas + Gasolina (4 pers.)</div>
-            <div style="font-size:18px;font-weight:800;color:var(--primary);font-variant-numeric:tabular-nums;">~${d.entradas4p} € en entradas</div>
-            <div style="color:var(--muted);">Gasolina aprox. ida/vuelta + rutas: ~${Math.round(d.kmTotales*0.12)} €</div>
-          </div>
+        <div class="profile-line">
+          <span>Arte <strong>${d.scores.arte}/5</strong></span>
+          <span>Magia <strong>${d.scores.magia}/5</strong></span>
+          <span>Naturaleza <strong>${d.scores.naturaleza}/5</strong></span>
+          <span>Cultura <strong>${d.scores.cultura}/5</strong></span>
+          <span>Comodidad familiar <strong>${d.scores.comodidad}/5</strong></span>
         </div>
 
         ${d.casasVerificadas ? `
-          <h3 style="margin:14px 0 8px;font-size:15px;color:var(--primary);">Casas rurales con hueco verificado (23–30 dic, 4 personas)</h3>
-          <div class="attr-grid">
-            ${d.casasVerificadas.map(c => `
-              <div class="attr-item" style="border-left:4px solid ${c.favorito ? 'var(--accent)' : (c.chimenea ? 'var(--primary)' : 'var(--border)')};${c.favorito ? 'background:#fffdf6;border-color:#e9c87a;' : ''}">
-                <div class="attr-top">
-                  <span>${c.nombre} ${c.favorito ? '<span class="badge badge-warm" style="margin-left:4px;font-size:11px;padding:2px 7px;">Favorita</span>' : ''}</span>
-                  <span class="price-tag">${c.precio}</span>
+          <div class="stage-section">
+            <h3>Casas rurales con hueco verificado (23–30 dic, 4 personas)</h3>
+            <div class="clean-list">
+              ${d.casasVerificadas.map(c => `
+                <div class="clean-item">
+                  <div class="clean-item-main">
+                    <div class="clean-item-title">${c.nombre}${c.favorito ? ' <span style="color:var(--primary);font-size:12px;margin-left:6px;">(Favorita)</span>' : ''}</div>
+                    <div class="clean-item-desc">${c.pueblo} (${c.chimenea ? 'Con chimenea' : 'Sin chimenea'}). ${c.nota}</div>
+                  </div>
+                  <div class="clean-item-side">
+                    <span class="price-inline">${c.precio}</span>
+                    <a class="attr-link no-print" href="${c.url}" target="_blank" rel="noopener">Ver en EscapadaRural</a>
+                  </div>
                 </div>
-                <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:3px;">${c.pueblo} (${c.chimenea ? 'Con chimenea' : 'Sin chimenea'})</div>
-                <div style="color:var(--muted);">${c.nota}</div>
-                <a class="attr-link no-print" href="${c.url}" target="_blank" rel="noopener">Ver disponibilidad en EscapadaRural</a>
+              `).join('')}
+            </div>
+          </div>
+        ` : `
+          <div class="stage-section">
+            <h3>Alojamiento recomendado</h3>
+            <p style="margin:0;font-size:14px;color:var(--muted);">${d.casasEjemplo}</p>
+          </div>
+        `}
+
+        <div class="stage-section">
+          <h3>Imprescindibles y precios orientativos</h3>
+          <div class="clean-list">
+            ${d.atracciones.map(a => `
+              <div class="clean-item">
+                <div class="clean-item-main">
+                  <div class="clean-item-title">${a.nombre}</div>
+                  <div class="clean-item-desc">${a.detalle}</div>
+                </div>
+                <div class="clean-item-side">
+                  <span class="price-inline">${a.precio}</span>
+                  ${a.url ? `<a class="attr-link no-print" href="${a.url}" target="_blank" rel="noopener">Web oficial</a>` : ''}
+                </div>
               </div>
             `).join('')}
           </div>
-        ` : ''}
-
-        <h3 style="margin:10px 0 8px;font-size:15px;">Imprescindibles y precios orientativos</h3>
-        <div class="attr-grid">
-          ${d.atracciones.map(a => `
-            <div class="attr-item">
-              <div class="attr-top">
-                <span>${a.nombre}</span>
-                <span class="price-tag">${a.precio}</span>
-              </div>
-              <div style="color:var(--muted);">${a.detalle}</div>
-              ${a.url ? `<a class="attr-link no-print" href="${a.url}" target="_blank" rel="noopener">Web oficial / Entradas</a>` : ''}
-            </div>
-          `).join('')}
         </div>
 
         ${d.rutasOffline ? `
-          <h3 style="margin:14px 0 6px;font-size:15px;color:var(--primary);">Rutas mágicas y de Bécquer (para descargar offline)</h3>
-          <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);"><strong>Truco sin cobertura:</strong> descargad los archivos <code>.gpx</code> en casa y abridlos con <strong>Organic Maps</strong>, <strong>OruxMaps</strong> o <strong>Wikiloc</strong>, y guardad la comarca de Tarazona y el Moncayo en Google Maps sin conexión.</p>
-          <div class="attr-grid">
-            ${d.rutasOffline.map(r => `
-              <div class="attr-item" style="border-left:4px solid var(--accent);">
-                <div class="attr-top">
-                  <span>${r.nombre}</span>
+          <div class="stage-section">
+            <h3>Rutas mágicas y de Bécquer (offline)</h3>
+            <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">Descargad los archivos <code>.gpx</code> en casa y abridlos con Organic Maps, OruxMaps o Wikiloc.</p>
+            <div class="clean-list">
+              ${d.rutasOffline.map(r => `
+                <div class="clean-item">
+                  <div class="clean-item-main">
+                    <div class="clean-item-title">${r.nombre}</div>
+                    <div class="clean-item-desc">${r.detalle}</div>
+                  </div>
+                  <div class="clean-item-side">
+                    <a class="attr-link no-print" href="${r.url}" target="_blank" rel="noopener">${r.etiqueta}</a>
+                  </div>
                 </div>
-                <div style="color:var(--muted);">${r.detalle}</div>
-                <a class="attr-link no-print" href="${r.url}" target="_blank" rel="noopener">${r.etiqueta}</a>
-              </div>
-            `).join('')}
+              `).join('')}
+            </div>
           </div>
         ` : ''}
 
-        <div class="grid-2">
-          <div class="tile">
-            <div class="tile-title" style="color:var(--good);">Lo mejor para vuestro grupo</div>
-            <ul style="margin:6px 0 0;padding-left:18px;color:var(--muted);">
+        <div class="pros-cons-split">
+          <div>
+            <h4 style="color:var(--good);">Lo mejor para vuestro grupo</h4>
+            <ul>
               ${d.pros.map(p => `<li>${p}</li>`).join('')}
             </ul>
           </div>
-          <div class="tile">
-            <div class="tile-title" style="color:var(--warn);">Puntos a tener en cuenta</div>
-            <ul style="margin:6px 0 0;padding-left:18px;color:var(--muted);">
+          <div>
+            <h4 style="color:var(--warn);">Puntos a tener en cuenta</h4>
+            <ul>
               ${d.contras.map(c => `<li>${c}</li>`).join('')}
             </ul>
           </div>
         </div>
       `;
-      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (!skipScroll && window.innerWidth <= 920) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
     function closeDetail() {
-      selectedDetailId = null;
-      document.getElementById('detail-panel').classList.add('hidden');
-      renderCards();
+      selectedDetailId = DESTINOS[0].id;
+      openDetail(selectedDetailId, true);
     }
 
     function initVersus() {
       const selA = document.getElementById('vs-a');
       const selB = document.getElementById('vs-b');
-      const opts = DESTINOS.map(d => `<option value="${d.id}">${d.emoji} ${d.nombre} (${d.tiempoCoche})</option>`).join('');
+      const opts = DESTINOS.map(d => `<option value="${d.id}">${d.nombre} (${d.tiempoCoche})</option>`).join('');
       selA.innerHTML = opts;
       selB.innerHTML = opts;
       selA.value = 'trasmoz';
@@ -1004,12 +1519,9 @@
       const b = DESTINOS.find(x => x.id === document.getElementById('vs-b').value);
       document.getElementById('versus-content').innerHTML = [a, b].map(d => `
         <div class="card" style="padding:18px;">
-          <div style="display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:12px;">
-            <span style="font-size:30px;">${d.emoji}</span>
-            <div>
-              <h3 style="margin:0;font-size:17px;">${d.nombre}</h3>
-              <div style="font-size:12px;color:var(--muted);">${d.provincia}, ${d.tiempoCoche}</div>
-            </div>
+          <div style="padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:12px;">
+            <h3 style="margin:0;font-size:17px;">${d.nombre}</h3>
+            <div style="font-size:12px;color:var(--muted);">${d.provincia}, ${d.tiempoCoche}</div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
             <div class="tile"><div style="font-size:11px;color:var(--muted);">Casa 7 noches (est.)</div><strong style="font-size:16px;color:var(--primary);">~${d.preciosNoche[1]*7} €</strong></div>
@@ -1061,7 +1573,6 @@
           <div class="budget-top">
             <div style="display:flex;align-items:center;gap:8px;">
               <span class="badge">#${i+1}</span>
-              <span style="font-size:18px;">${r.d.emoji}</span>
               <strong>${r.d.nombre}</strong>
               <span style="font-size:12px;color:var(--muted);">(${r.d.tiempoCoche})</span>
             </div>
@@ -1115,13 +1626,13 @@
         return { d, sum: VOTERS.reduce((acc, k) => acc + (v[k] || 0), 0) };
       }).sort((a, b) => b.sum - a.sum);
 
-      const medals = ['🥇', '🥈', '🥉'];
+      const medals = ['1.º', '2.º', '3.º'];
       document.getElementById('podium').innerHTML = totals.slice(0, 3).map((t, i) => `
         <div class="podium-item">
           <div style="display:flex;align-items:center;gap:10px;">
-            <span style="font-size:22px;">${medals[i]}</span>
+            <span style="font-size:14px;font-weight:800;color:var(--primary);min-width:26px;">${medals[i]}</span>
             <div>
-              <div style="font-weight:700;font-size:14px;">${t.d.emoji} ${t.d.nombre}</div>
+              <div style="font-weight:700;font-size:14px;">${t.d.nombre}</div>
               <div style="font-size:12px;color:var(--muted);">${t.d.tiempoCoche}</div>
             </div>
           </div>
@@ -1134,7 +1645,7 @@
         const sum = VOTERS.reduce((acc, k) => acc + (v[k] || 0), 0);
         return `
           <tr>
-            <td><strong>${d.emoji} ${d.nombre}</strong></td>
+            <td><strong>${d.nombre}</strong></td>
             ${VOTERS.map(voter => `
               <td style="text-align:center;">
                 <select onchange="setVote('${d.id}','${voter}',this.value)" style="width:auto;padding:5px 8px;font-size:13px;">
@@ -1148,7 +1659,23 @@
       }).join('');
     }
 
-    renderCards();
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('btnThemeToggle');
+      if (btn) btn.textContent = theme === 'dark' ? 'Modo claro' : 'Modo oscuro';
+      try { localStorage.setItem('navidad_theme', theme); } catch (_) {}
+    }
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    }
+    (function initTheme() {
+      let saved = 'dark';
+      try { saved = localStorage.getItem('navidad_theme') || 'dark'; } catch (_) {}
+      applyTheme(saved);
+    })();
+
+    openDetail('trasmoz', true);
     initVersus();
     renderBudget();
     renderVotes();
